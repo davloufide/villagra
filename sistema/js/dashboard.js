@@ -103,9 +103,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         datasets: [{
           label: 'Ingresos',
           data: ingresosData.map(d => d.total),
-          backgroundColor: esLinea ? 'rgba(37,99,235,0.12)' : '#2563eb',
-          borderColor: '#2563eb', borderWidth: 2, borderRadius: 6,
-          fill: esLinea, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#2563eb'
+          backgroundColor: esLinea ? 'rgba(181,24,58,0.12)' : '#b5183a',
+          borderColor: '#b5183a', borderWidth: 2, borderRadius: 6,
+          fill: esLinea, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#b5183a'
         }]
       },
       options: {
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       type: 'doughnut',
       data: {
         labels: ['Recibido', 'En proceso', 'Terminado'],
-        datasets: [{ data: [c.recibido, c.en_progreso, c.terminado], backgroundColor: ['#94a3b8', '#f59e0b', '#16a34a'], borderWidth: 3, borderColor: '#fff' }]
+        datasets: [{ data: [c.recibido, c.en_progreso, c.terminado], backgroundColor: ['#94a3b8', '#f59e0b', '#16a34a'], borderWidth: 3, borderColor: getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() }]
       },
       options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true, font: { size: 12 } } } } }
     });
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!serv || !serv.length) return sinDatos('chart-servicios', 'Sin datos de servicios todavía');
     new Chart(document.getElementById('chart-servicios'), {
       type: 'bar',
-      data: { labels: serv.map(s => s.nombre), datasets: [{ label: 'Solicitudes', data: serv.map(s => s.cantidad), backgroundColor: '#7c3aed', borderRadius: 6 }] },
+      data: { labels: serv.map(s => s.nombre), datasets: [{ label: 'Solicitudes', data: serv.map(s => s.cantidad), backgroundColor: '#5b7f9f', borderRadius: 6 }] },
       options: {
         indexAxis: 'y', responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },

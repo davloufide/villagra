@@ -4,58 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login – Lubricentro Villagra</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; min-height: 100vh; display: flex; -webkit-font-smoothing: antialiased; }
-    h1, h2, h3, h4 { font-family: 'Poppins', 'Inter', sans-serif; letter-spacing: -0.2px; }
+    body { font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif; background: #fff; color: #17141a; min-height: 100vh; display: flex; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font-family: inherit; }
+    h1, h2, h3, h4 { font-family: inherit; letter-spacing: -0.2px; }
     a { text-decoration: none; color: inherit; }
 
     /* ── LEFT PANEL ── */
     .auth-left {
       flex: 1; min-width: 0;
-      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      background: linear-gradient(180deg, rgba(18,16,20,.80), rgba(18,16,20,.66) 40%, rgba(18,16,20,.94)), #121014 url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=75') center / cover;
       padding: 48px 44px;
       display: flex; flex-direction: column; justify-content: space-between;
       position: relative; overflow: hidden;
     }
-    .auth-left::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 30% 60%, rgba(37,99,235,0.3) 0%, transparent 60%);
-      pointer-events: none;
-    }
     .auth-logo { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
-    .auth-logo-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #60a5fa);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; color: #fff;
-    }
-    .auth-logo span { font-size: 1.1rem; font-weight: 800; color: #fff; }
-    .auth-logo span b { color: #60a5fa; }
+    .auth-logo img { width: 170px; height: auto; display: block; }
 
     .auth-left-body { position: relative; z-index: 1; }
-    .auth-left-body h2 { font-size: 2rem; font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 16px; }
-    .auth-left-body h2 span { color: #60a5fa; }
-    .auth-left-body p { color: #64748b; font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
+    .auth-left-body h2 { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; color: #fff; line-height: 1.2; margin-bottom: 16px; }
+    .auth-left-body p { color: #d8d4da; font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
     .auth-features { display: grid; gap: 14px; }
     .auth-feature { display: flex; align-items: center; gap: 12px; }
     .auth-feature-icon {
       width: 36px; height: 36px; border-radius: 9px;
-      background: rgba(37,99,235,0.2); color: #60a5fa;
+      color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 0.88rem; flex-shrink: 0;
     }
-    .auth-feature p { color: #94a3b8; font-size: 0.87rem; line-height: 1.5; margin: 0; }
-    .auth-feature strong { color: #e2e8f0; display: block; font-size: 0.9rem; }
+    .auth-feature p { color: #c9c5ce; font-size: 0.87rem; line-height: 1.5; margin: 0; }
+    .auth-feature strong { color: #e2e0e5; display: block; font-size: 0.9rem; }
 
     .auth-left-foot { position: relative; z-index: 1; }
-    .auth-left-foot a { color: #475569; font-size: 0.82rem; transition: color .16s; }
-    .auth-left-foot a:hover { color: #94a3b8; }
+    .auth-left-foot a { color: #d8d4da; font-size: 0.82rem; transition: color .16s; }
+    .auth-left-foot a:hover { color: #fff; }
 
     /* ── RIGHT PANEL ── */
     .auth-right {
@@ -65,68 +53,68 @@
     .auth-box { width: 100%; max-width: 420px; }
 
     /* TABS */
-    .auth-tabs { display: flex; background: #e2e8f0; border-radius: 12px; padding: 4px; margin-bottom: 28px; }
+    .auth-tabs { display: flex; background: #e2e0e5; border-radius: 6px; padding: 4px; margin-bottom: 28px; }
     .auth-tab {
       flex: 1; padding: 10px; border-radius: 9px; font-size: 0.9rem;
       font-weight: 600; text-align: center; cursor: pointer;
-      color: #64748b; transition: all .18s; border: none; background: transparent;
+      color: #6a6571; transition: all .18s; border: none; background: transparent;
     }
-    .auth-tab.active { background: #fff; color: #0f172a; box-shadow: 0 1px 4px rgba(15,23,42,0.1); }
+    .auth-tab.active { background: #fff; color: #17141a; box-shadow: 0 1px 4px rgba(15,23,42,0.1); }
 
     /* FORMS */
     .auth-form { display: none; }
     .auth-form.visible { display: block; }
-    .auth-form h3 { font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
-    .auth-form p { color: #64748b; font-size: 0.88rem; margin-bottom: 24px; }
+    .auth-form h3 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; color: #17141a; margin-bottom: 6px; }
+    .auth-form p { color: #6a6571; font-size: 0.88rem; margin-bottom: 24px; }
 
     .field { display: grid; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 0.8rem; color: #475569; font-weight: 700; }
+    .field label { font-size: 0.8rem; color: #3d3844; font-weight: 700; }
     .field-wrap { position: relative; }
-    .field-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.88rem; }
+    .field-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #6a6571; font-size: 0.88rem; }
     .field input {
-      width: 100%; border: 1px solid #e2e8f0; background: #f8fafc;
-      border-radius: 10px; padding: 11px 13px 11px 38px;
-      outline: none; font-size: 0.9rem; color: #0f172a;
+      width: 100%; border: 1px solid #e2e0e5; background: #f7f7f8;
+      border-radius: 4px; padding: 11px 13px 11px 38px;
+      outline: none; font-size: 0.9rem; color: #17141a;
       transition: border-color .16s, box-shadow .16s;
     }
-    .field input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); background: #fff; }
+    .field input:focus { border-color: #8f0d27; box-shadow: 0 0 0 3px rgba(143,13,39,0.1); background: #fff; }
 
-    .forgot { display: block; text-align: right; font-size: 0.8rem; color: #2563eb; margin-bottom: 20px; font-weight: 600; }
+    .forgot { display: block; text-align: right; font-size: 0.8rem; color: #8f0d27; margin-bottom: 20px; font-weight: 600; }
     .auth-submit {
-      width: 100%; padding: 13px; border-radius: 11px; border: none;
-      background: #2563eb; color: #fff; font-size: 0.97rem; font-weight: 700;
+      width: 100%; padding: 13px; border-radius: 4px; border: none;
+      background: #8f0d27; color: #fff; font-size: 0.97rem; font-weight: 700;
       cursor: pointer; transition: background .16s;
     }
-    .auth-submit:hover { background: #1d4ed8; }
-    .auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: #94a3b8; font-size: 0.82rem; }
-    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+    .auth-submit:hover { background: #6d081c; }
+    .auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: #6a6571; font-size: 0.82rem; }
+    .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: #e2e0e5; }
 
     .role-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
     .role-opt {
-      border: 2px solid #e2e8f0; border-radius: 11px; padding: 12px 8px;
+      border: 2px solid #e2e0e5; border-radius: 6px; padding: 12px 8px;
       text-align: center; cursor: pointer; transition: all .16s;
-      background: #f8fafc;
+      background: #f7f7f8;
     }
-    .role-opt:hover { border-color: #93c5fd; background: #eff6ff; }
-    .role-opt.selected { border-color: #2563eb; background: #eff6ff; }
-    .role-opt i { font-size: 1.3rem; color: #64748b; display: block; margin-bottom: 6px; }
-    .role-opt.selected i { color: #2563eb; }
-    .role-opt span { font-size: 0.78rem; font-weight: 700; color: #475569; }
-    .role-opt.selected span { color: #1e40af; }
+    .role-opt:hover { border-color: #dcb5bc; background: #faf2f3; }
+    .role-opt.selected { border-color: #8f0d27; background: #faf2f3; }
+    .role-opt i { font-size: 1.3rem; color: #6a6571; display: block; margin-bottom: 6px; }
+    .role-opt.selected i { color: #8f0d27; }
+    .role-opt span { font-size: 0.78rem; font-weight: 700; color: #3d3844; }
+    .role-opt.selected span { color: #6d081c; }
 
     .auth-guest {
       display: flex; align-items: center; gap: 13px;
-      border: 1px solid #e2e8f0; border-radius: 11px; padding: 13px 15px;
-      background: #f8fafc; transition: border-color .16s, background .16s;
+      border: 1px solid #e2e0e5; border-radius: 6px; padding: 13px 15px;
+      background: #f7f7f8; transition: border-color .16s, background .16s;
     }
-    .auth-guest:hover { border-color: #2563eb; background: #eff6ff; }
-    .auth-guest > i:first-child { color: #2563eb; font-size: 1.1rem; flex-shrink: 0; }
-    .auth-guest strong { display: block; font-size: 0.9rem; font-weight: 700; color: #0f172a; }
-    .auth-guest span { display: block; font-size: 0.79rem; color: #64748b; margin-top: 2px; }
-    .auth-guest .chev { margin-left: auto; color: #94a3b8; font-size: 0.8rem; }
+    .auth-guest:hover { border-color: #8f0d27; background: #faf2f3; }
+    .auth-guest > i:first-child { color: #8f0d27; font-size: 1.1rem; flex-shrink: 0; }
+    .auth-guest strong { display: block; font-size: 0.9rem; font-weight: 700; color: #17141a; }
+    .auth-guest span { display: block; font-size: 0.79rem; color: #6a6571; margin-top: 2px; }
+    .auth-guest .chev { margin-left: auto; color: #6a6571; font-size: 0.8rem; }
 
-    .back-link { display: inline-flex; align-items: center; gap: 6px; color: #64748b; font-size: 0.84rem; margin-top: 20px; }
-    .back-link:hover { color: #0f172a; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; color: #6a6571; font-size: 0.84rem; margin-top: 20px; }
+    .back-link:hover { color: #17141a; }
 
     @media (max-width: 840px) {
       .auth-left { display: none; }
@@ -138,8 +126,7 @@
   <!-- LEFT BRANDING -->
   <div class="auth-left">
     <div class="auth-logo">
-      <div class="auth-logo-icon"><i class="fas fa-oil-can"></i></div>
-      <span>Lubricentro <b>Villagra</b></span>
+      <img src="img/logo-claro.svg" alt="Lubricentro Villagra" width="892" height="720">
     </div>
 
     <div class="auth-left-body">
@@ -225,8 +212,8 @@
         <div id="rec-ok" style="display:none;background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:12px 14px;font-size:0.84rem;color:#166534;margin-bottom:14px;">
           <strong>Enlace de recuperación generado.</strong>
           <p style="margin:6px 0 0;color:#15803d;">Haz clic para restablecer tu contraseña (válido 1 hora):</p>
-          <a id="rec-link" href="#" style="display:inline-block;margin-top:8px;color:#2563eb;font-weight:700;word-break:break-all;">Abrir enlace</a>
-          <p style="margin:8px 0 0;font-size:0.76rem;color:#64748b;">En modo demo el enlace se muestra aquí. En producción llegaría a tu correo.</p>
+          <a id="rec-link" href="#" style="display:inline-block;margin-top:8px;color:#8f0d27;font-weight:700;word-break:break-all;">Abrir enlace</a>
+          <p style="margin:8px 0 0;font-size:0.76rem;color:#6a6571;">En modo demo el enlace se muestra aquí. En producción llegaría a tu correo.</p>
         </div>
 
         <div class="field">
@@ -286,17 +273,17 @@
           <i class="fas fa-user-plus" style="margin-right:8px;"></i>Crear mi cuenta
         </button>
 
-        <div style="margin-top:20px;padding-top:18px;border-top:1px solid #e2e8f0;display:grid;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;font-size:0.87rem;color:#475569;"><i class="fas fa-circle-check" style="color:#16a34a;"></i> Agenda tus citas en línea, sin llamadas ni filas</div>
-          <div style="display:flex;align-items:center;gap:10px;font-size:0.87rem;color:#475569;"><i class="fas fa-circle-check" style="color:#16a34a;"></i> Seguí el estado de tu servicio en tiempo real</div>
-          <div style="display:flex;align-items:center;gap:10px;font-size:0.87rem;color:#475569;"><i class="fas fa-circle-check" style="color:#16a34a;"></i> Recibí tus facturas digitales al instante</div>
+        <div style="margin-top:20px;padding-top:18px;border-top:1px solid #e2e0e5;display:grid;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.87rem;color:#3d3844;"><i class="fas fa-circle-check" style="color:#16a34a;"></i> Agenda tus citas en línea, sin llamadas ni filas</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.87rem;color:#3d3844;"><i class="fas fa-circle-check" style="color:#16a34a;"></i> Seguí el estado de tu servicio en tiempo real</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.87rem;color:#3d3844;"><i class="fas fa-circle-check" style="color:#16a34a;"></i> Recibí tus facturas digitales al instante</div>
         </div>
 
-        <div style="text-align:center;margin-top:18px;font-size:0.87rem;color:#64748b;">
-          ¿Ya tenés cuenta? <a href="#" onclick="switchTab('login', document.querySelectorAll('.auth-tab')[0]); return false;" style="color:#2563eb;font-weight:700;">Iniciá sesión</a>
+        <div style="text-align:center;margin-top:18px;font-size:0.87rem;color:#6a6571;">
+          ¿Ya tenés cuenta? <a href="#" onclick="switchTab('login', document.querySelectorAll('.auth-tab')[0]); return false;" style="color:#8f0d27;font-weight:700;">Iniciá sesión</a>
         </div>
-        <div style="text-align:center;margin-top:8px;font-size:0.87rem;color:#64748b;">
-          ¿No querés registrarte? <a href="cita-publica.html" style="color:#2563eb;font-weight:700;">Agendá tu cita sin cuenta</a>
+        <div style="text-align:center;margin-top:8px;font-size:0.87rem;color:#6a6571;">
+          ¿No querés registrarte? <a href="cita-publica.html" style="color:#8f0d27;font-weight:700;">Agendá tu cita sin cuenta</a>
         </div>
         <a href="landing.html" class="back-link"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
       </div>

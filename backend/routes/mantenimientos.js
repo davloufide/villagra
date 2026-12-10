@@ -2,6 +2,7 @@ const router   = require('express').Router();
 const supabase = require('../db/supabase');
 const { verificarToken, soloRol } = require('../middleware/auth');
 const { hoyCR, esFechaValida } = require('../utils/fechas');
+const { MSG_HORA_OCUPADA, errorCita, insertarSolicitud } = require('../utils/horarios');
 
 const MAX_OBS = 500;
 
@@ -136,7 +137,7 @@ router.get('/solicitudes', verificarToken, soloRol('administrador', 'mecanico'),
   const consulta = (campoInvitado) => supabase
     .from('mantenimientos')
     .select(`
-      id_mantenimiento, fecha_ingreso, fecha_estimada_entrega, observaciones_cliente, estado_cita,
+      *,
       vehiculos(placa, marcas(nombre_marca), clientes(telefono, usuarios(nombre${campoInvitado}))),
       tareas(id_tarea, tipos_servicio(nombre))
     `)
@@ -191,7 +192,8 @@ router.get('/:id', verificarToken, async (req, res) => {
 // Si se envía id_tipo_servicio, se crea automáticamente una tarea y se
 // asigna al mecánico con menos carga (así la cita llega directo al taller).
 router.post('/', verificarToken, soloRol('administrador', 'cliente', 'mecanico'), async (req, res) => {
-  const { id_vehiculo, fecha_estimada_entrega, observaciones_cliente, id_tipo_servicio, servicios } = req.body;
+  const { id_vehiculo, fecha_estimada_entrega, observaciones_cliente, id_tipo_servicio, servicios, hora_cita } = req.body;
+  const esCliente = req.usuario.rol === 'cliente';
   if (!id_vehiculo)
     return res.status(400).json({ error: 'id_vehiculo requerido' });
 
@@ -216,8 +218,15 @@ router.post('/', verificarToken, soloRol('administrador', 'cliente', 'mecanico')
     if (!veh) return res.status(403).json({ error: 'Este vehículo no te pertenece' });
   }
 
-  // Validar disponibilidad del día pedido (si existe la tabla de días bloqueados)
-  if (fecha_estimada_entrega) {
+  // El cliente pide día y hora; el personal solo indica la fecha de entrega
+  if (esCliente) {
+    try {
+      const err = await errorCita(fecha_estimada_entrega, hora_cita);
+      if (err) return res.status(err.status).json({ error: err.error });
+    } catch (e) {
+      return res.status(500).json({ error: e.message });
+    }
+  } else if (fecha_estimada_entrega) {
     try {
       const { data: bloq } = await supabase
         .from('dias_bloqueados').select('fecha').eq('fecha', fecha_estimada_entrega).maybeSingle();
@@ -228,18 +237,21 @@ router.post('/', verificarToken, soloRol('administrador', 'cliente', 'mecanico')
   // El cliente crea una SOLICITUD (pendiente de confirmación); el personal crea
   // citas ya confirmadas. estado_cita es una columna nueva: si aún no se corrió
   // la migración, se reintenta el insert sin ella.
-  const esCliente = req.usuario.rol === 'cliente';
-  const estado_cita = esCliente ? 'solicitada' : 'confirmada';
   const registro = {
     id_vehiculo,
     fecha_estimada_entrega: fecha_estimada_entrega || null,
     observaciones_cliente: observaciones_cliente || null
   };
 
-  let data, error;
-  ({ data, error } = await supabase
-    .from('mantenimientos').insert({ ...registro, estado_cita }).select().single());
-  if (error && (error.code === 'PGRST204' || /estado_cita/i.test(error.message || ''))) {
+  let data, error, horaOcupada;
+  if (esCliente) {
+    ({ data, error, horaOcupada } = await insertarSolicitud(registro, fecha_estimada_entrega, hora_cita));
+    if (horaOcupada) return res.status(409).json({ error: MSG_HORA_OCUPADA });
+  } else {
+    ({ data, error } = await supabase
+      .from('mantenimientos').insert({ ...registro, estado_cita: 'confirmada' }).select().single());
+  }
+  if (!esCliente && error && (error.code === 'PGRST204' || /estado_cita/i.test(error.message || ''))) {
     ({ data, error } = await supabase.from('mantenimientos').insert(registro).select().single());
   }
   if (error) return res.status(500).json({ error: error.message });

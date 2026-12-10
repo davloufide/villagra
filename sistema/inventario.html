@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inventario – Lubricentro Villagra</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -12,10 +13,7 @@
 
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo">
-        <div class="logo-icon"><i class="fas fa-oil-can"></i></div>
-        <div><h1>Lubricentro Villagra</h1><p>Sistema de gestión</p></div>
-      </div>
+      <img src="img/logo-claro.svg" alt="Lubricentro Villagra" width="892" height="720">
     </div>
     <nav class="menu">
       <span class="menu-label">General</span>
@@ -200,7 +198,7 @@
           <div class="field"><label>Código <span style="color:#dc2626;">*</span></label><input id="inv-codigo" placeholder="FA-001"></div>
           <div class="field"><label>Marca</label><input id="inv-marca" placeholder="Castrol, Bosch..."></div>
           <div class="field">
-            <label>Categoría <button type="button" onclick="abrirModal('modal-categorias')" style="border:none;background:transparent;color:#2563eb;font-weight:600;font-size:0.76rem;cursor:pointer;padding:0;">gestionar categorías</button></label>
+            <label>Categoría <button type="button" onclick="abrirModal('modal-categorias')" style="border:none;background:transparent;color:var(--primary-2);font-weight:600;font-size:0.76rem;cursor:pointer;padding:0;">gestionar categorías</button></label>
             <select id="inv-categoria"><option value="">Seleccionar</option></select>
           </div>
           <div class="field"><label>Cantidad en stock</label><input id="inv-stock" type="number" min="0" placeholder="10"></div>
@@ -208,10 +206,10 @@
           <div class="field"><label>Costo unitario</label><input id="inv-costo" placeholder="5000"></div>
           <div class="field"><label>Precio de venta <span style="color:#94a3b8;font-weight:400;">(sin IVA)</span></label><input id="inv-precio" placeholder="7500" oninput="calcularIVAProducto()"></div>
           <div class="field" style="grid-column:1/-1;">
-            <div id="inv-iva-box" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 15px;font-size:0.87rem;">
+            <div id="inv-iva-box" style="display:none;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:11px 15px;font-size:0.87rem;">
               <div style="display:flex;justify-content:space-between;padding:2px 0;"><span style="color:#475569;">Precio base</span><span id="inv-iva-base">₡0</span></div>
-              <div style="display:flex;justify-content:space-between;padding:2px 0;"><span style="color:#475569;">IVA (13%)</span><span id="inv-iva-monto" style="color:#2563eb;font-weight:600;">₡0</span></div>
-              <div style="display:flex;justify-content:space-between;border-top:1px solid #bfdbfe;margin-top:5px;padding-top:6px;font-weight:800;color:#0f172a;"><span>Precio de venta final (con IVA)</span><span id="inv-iva-final">₡0</span></div>
+              <div style="display:flex;justify-content:space-between;padding:2px 0;"><span style="color:#475569;">IVA (13%)</span><span id="inv-iva-monto" style="color:var(--primary-2);font-weight:600;">₡0</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:5px;padding-top:6px;font-weight:800;color:#0f172a;"><span>Precio de venta final (con IVA)</span><span id="inv-iva-final">₡0</span></div>
             </div>
           </div>
         </div>

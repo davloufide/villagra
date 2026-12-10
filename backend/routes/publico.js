@@ -7,6 +7,8 @@
 const router   = require('express').Router();
 const bcrypt   = require('bcryptjs');
 const supabase = require('../db/supabase');
+const { esFechaValida } = require('../utils/fechas');
+const { MSG_HORA_OCUPADA, horasLibres, diasNoDisponibles, errorCita, insertarSolicitud } = require('../utils/horarios');
 
 const ROL_CLIENTE = 3;
 
@@ -60,15 +62,25 @@ router.get('/marcas', async (req, res) => {
   res.json(data ?? []);
 });
 
-// ── GET /api/publico/dias-bloqueados — días no disponibles ───────
+// ── GET /api/publico/dias-bloqueados — días sin horas libres ─────
+// Bloqueados por el taller, cerrados (domingo) o con todas las horas tomadas.
 // Solo devuelve las fechas (no el motivo): es información pública mínima.
 router.get('/dias-bloqueados', async (req, res) => {
   try {
-    const { data, error } = await supabase.from('dias_bloqueados').select('fecha');
-    if (error) throw error;
-    res.json((data ?? []).map(d => d.fecha));
-  } catch {
-    res.json([]);   // si la tabla aún no existe, no hay días bloqueados
+    res.json(await diasNoDisponibles());
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// ── GET /api/publico/horas?fecha=YYYY-MM-DD — horas libres del día ──
+router.get('/horas', async (req, res) => {
+  const { fecha } = req.query;
+  if (!esFechaValida(fecha)) return res.status(400).json({ error: 'La fecha no es válida' });
+  try {
+    res.json(await horasLibres(fecha));
+  } catch (e) {
+    res.status(500).json({ error: e.message });
   }
 });
 
@@ -81,7 +93,7 @@ router.post('/citas', async (req, res) => {
   const {
     nombre, telefono, correo,
     placa, id_marca,
-    servicios, fecha, observaciones
+    servicios, fecha, hora, observaciones
   } = req.body;
 
   // ── Validaciones ──
@@ -97,10 +109,6 @@ router.post('/citas', async (req, res) => {
 
   const listaServicios = Array.isArray(servicios) ? servicios.map(Number).filter(Boolean) : [];
   if (!listaServicios.length) return res.status(400).json({ error: 'Selecciona al menos un servicio' });
-  if (!fecha) return res.status(400).json({ error: 'Elige el día de la cita' });
-
-  const hoy = new Date().toISOString().slice(0, 10);
-  if (fecha < hoy) return res.status(400).json({ error: 'La fecha de la cita no puede ser en el pasado' });
 
   // Los servicios deben existir en el catálogo (el body viene de fuera).
   const { data: servsOk } = await supabase
@@ -108,12 +116,13 @@ router.post('/citas', async (req, res) => {
   const idsValidos = (servsOk ?? []).map(s => s.id_tipo_servicio);
   if (!idsValidos.length) return res.status(400).json({ error: 'Los servicios seleccionados no son válidos' });
 
-  // ── Día disponible ──
+  // ── Día y hora disponibles ──
   try {
-    const { data: bloq } = await supabase
-      .from('dias_bloqueados').select('fecha').eq('fecha', fecha).maybeSingle();
-    if (bloq) return res.status(409).json({ error: 'Ese día no está disponible para citas. Elige otra fecha.' });
-  } catch { /* si la tabla no existe, no se valida */ }
+    const err = await errorCita(fecha, hora);
+    if (err) return res.status(err.status).json({ error: err.error });
+  } catch (e) {
+    return res.status(500).json({ error: e.message });
+  }
 
   try {
     // ── 1. Resolver el cliente (reusar si ya existe) ──────────────
@@ -202,13 +211,8 @@ router.post('/citas', async (req, res) => {
       observaciones_cliente: notas
     };
 
-    let mant, mErr;
-    ({ data: mant, error: mErr } = await supabase
-      .from('mantenimientos').insert({ ...registro, estado_cita: 'solicitada' }).select().single());
-    if (mErr && (mErr.code === 'PGRST204' || /estado_cita/i.test(mErr.message || ''))) {
-      ({ data: mant, error: mErr } = await supabase
-        .from('mantenimientos').insert(registro).select().single());
-    }
+    const { data: mant, error: mErr, horaOcupada } = await insertarSolicitud(registro, fecha, hora);
+    if (horaOcupada) return res.status(409).json({ error: MSG_HORA_OCUPADA });
     if (mErr) throw mErr;
 
     // ── 4. Una tarea por servicio, sin mecánico asignado ──────────

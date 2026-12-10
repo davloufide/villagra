@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <td style="text-align:right;">
             <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;">
               <div style="width:120px;height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;">
-                <div style="height:100%;width:${(m.completados / mantMecMax * 100).toFixed(0)}%;background:#2563eb;border-radius:99px;"></div>
+                <div style="height:100%;width:${(m.completados / mantMecMax * 100).toFixed(0)}%;background:#b5183a;border-radius:99px;"></div>
               </div>
               <span class="tag ${m.completados > 0 ? 'success' : 'neutral'}" style="min-width:34px;text-align:center;">${m.completados}</span>
             </div>
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       const max = lista[0].cantidad;
-      const colores = ['#2563eb', '#7c3aed', '#16a34a', '#f59e0b', '#dc2626'];
+      const colores = ['#b5183a', '#5b7f9f', '#3c9a63', '#d99a2b', '#8a8491'];
       cont.innerHTML = lista.map((s, i) => `
         <div class="stat-row">
           <span class="label">${s.nombre}</span>
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return `
           <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%;">
             <span style="font-size:0.68rem;color:#94a3b8;">₡${(d.total / 1000).toFixed(0)}K</span>
-            <div style="width:100%;background:linear-gradient(180deg,${esUltimo ? '#818cf8,#4f46e5' : '#60a5fa,#2563eb'});border-radius:6px 6px 0 0;height:${h}%;"></div>
+            <div style="width:100%;background:linear-gradient(180deg,${esUltimo ? '#b5183a,#b5183a' : '#a8a3ad,#a8a3ad'});border-radius:6px 6px 0 0;height:${h}%;"></div>
             <span style="font-size:0.72rem;color:${esUltimo ? '#0f172a' : '#64748b'};font-weight:${esUltimo ? '700' : '400'};">${d.mes}</span>
           </div>`;
       }).join('');
@@ -308,8 +308,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <html><head><meta charset="utf-8"><title>Reporte general</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:820px;margin:26px auto;padding:0 20px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #2563eb;padding-bottom:16px;margin-bottom:18px;}
-        .brand{font-size:1.3rem;font-weight:800;color:#1e3a8a;}
+        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #8f0d27;padding-bottom:16px;margin-bottom:18px;}
+        .brand{font-size:1.3rem;font-weight:800;color:#17141a;}
         .muted{color:#64748b;font-size:0.85rem;}
         .kpis{display:flex;gap:12px;margin-bottom:8px;flex-wrap:wrap;}
         .kpi{flex:1;min-width:150px;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;}
@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <body>
         <div class="head">
           <div>
-            <div class="brand">Lubricentro Villagra</div>
+            <img src="${LOGO_IMPRESION}" alt="Lubricentro Villagra" style="height:84px;display:block;margin-bottom:8px;">
             <div class="muted">Moravia, San Vicente, San José, Costa Rica<br>Tel. 8413-2121 · lubricentrovillagra@gmail.com</div>
           </div>
           <div style="text-align:right;">

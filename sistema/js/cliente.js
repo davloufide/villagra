@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let misVehiculos = [];
   let marcasCache  = [];
   let editandoVehId = null;
+  let selHorasCita = null;   // horas libres del día elegido
   let calCita = null;   // calendario del formulario de cita
 
   // Paginadores (las funciones render están hoisteadas, se pueden referenciar
@@ -81,7 +82,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <tr>
           <td>
             <div style="display:flex;align-items:center;gap:9px;">
-              <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;flex-shrink:0;">${ini}</div>
+              <div style="width:32px;height:32px;border-radius:50%;background:#8f0d27;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;flex-shrink:0;">${ini}</div>
               <div>
                 <strong style="font-size:0.88rem;">${nombre}</strong>
                 ${c.usuarios?.es_invitado ? '<span class="tag info" style="margin-left:6px;font-size:0.68rem;">Sin registro</span>' : ''}
@@ -117,7 +118,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ? cli.vehiculos.map(v => `
             <div class="list-item">
               <div style="display:flex;align-items:center;gap:10px;">
-                <i class="fas fa-car" style="color:#2563eb;font-size:1.1rem;"></i>
+                <i class="fas fa-car" style="color:var(--primary-2);font-size:1.1rem;"></i>
                 <div>
                   <strong style="font-size:0.9rem;">${v.placa}</strong>
                   <div style="color:#64748b;font-size:0.8rem;">${v.marcas?.nombre_marca ?? '-'}</div>
@@ -190,6 +191,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!placa && !idVehSelect) { toast('Selecciona un vehículo o ingresa tu placa', 'error'); return; }
       if (!serviciosSel.length) { toast('Selecciona al menos un servicio', 'error'); return; }
       if (!fecha) { toast('Elige el día de la cita en el calendario', 'error'); return; }
+      const hora = selHorasCita?.getHora();
+      if (!hora) { toast('Elige la hora de la cita', 'error'); return; }
 
       btnLoading(btnCita, true);
       try {
@@ -241,7 +244,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const resp = await apiFetch('/mantenimientos', {
           method: 'POST',
-          body: JSON.stringify({ id_vehiculo, fecha_estimada_entrega: fecha || null, observaciones_cliente: obs, servicios: serviciosSel })
+          body: JSON.stringify({ id_vehiculo, fecha_estimada_entrega: fecha, hora_cita: hora, observaciones_cliente: obs, servicios: serviciosSel })
         });
 
         toast(resp?.aviso || `Cita solicitada con ${serviciosSel.length} servicio(s). Quedará pendiente hasta que el taller la confirme.`);
@@ -254,10 +257,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('cita-fecha').value = '';
         document.getElementById('cita-fecha-label').textContent = 'Ningún día seleccionado.';
         if (calCita) calCita.setSeleccion(null);
+        selHorasCita?.limpiar();
         await cargarDatosCliente();
       } catch (e) {
         toast(e.message, 'error');
         console.error('[Agendar Cita]', e);
+        selHorasCita?.cargar(fecha);   // por si alguien tomó esa hora
       } finally {
         btnLoading(btnCita, false);
       }
@@ -267,15 +272,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Calendario del formulario de cita: días bloqueados por el admin en rojo.
   async function initCalendarioCita() {
     let dias = [];
-    try { dias = await diasBloqueados.lista(); } catch {}
+    try { dias = await publico.diasBloqueados(); } catch {}
+    selHorasCita = crearSelectorHoras('cita-horas');
     calCita = crearCalendario('cita-cal', {
       soloFuturo: true,
-      bloqueados: dias.map(d => d.fecha),
+      bloqueados: dias,
       onSelect: (f) => {
         document.getElementById('cita-fecha').value = f;
         const [y, m, d] = f.split('-');
         document.getElementById('cita-fecha-label').innerHTML =
           `Día elegido: <strong style="color:#0f172a;">${d}/${m}/${y}</strong>`;
+        selHorasCita.cargar(f);
       }
     });
   }
@@ -285,7 +292,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.abrirCitaModal = async () => {
     abrirModal('modal-cita');
     if (calCita) {
-      try { const dias = await diasBloqueados.lista(); calCita.setBloqueados(dias.map(d => d.fecha)); } catch {}
+      try { calCita.setBloqueados(await publico.diasBloqueados()); } catch {}
     }
   };
 
@@ -408,6 +415,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <div>
                   <strong style="font-size:0.9rem;">${m.placa} · ${m.marca ?? ''}</strong>
                   <div style="color:#94a3b8;font-size:0.78rem;">${new Date(m.fecha_ingreso).toLocaleDateString('es-CR')}${fac ? ' · ₡' + Number(fac.total).toLocaleString('es') : ''}</div>
+                  ${m.hora_cita ? `<div style="color:var(--text-2);font-size:0.82rem;margin-top:2px;">Cita: ${new Date(m.fecha_cita + 'T00:00:00').toLocaleDateString('es-CR')}, ${horaBonita(m.hora_cita)}</div>` : ''}
                 </div>
                 ${m.estado_cita === 'solicitada' && m.estado !== 'cancelado'
                   ? '<span class="tag warning">Pendiente de confirmación</span>'
@@ -457,7 +465,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       ? misVehiculos.map(v => `
           <div class="list-item">
             <div style="display:flex;align-items:center;gap:11px;">
-              <i class="fas fa-car" style="color:#2563eb;font-size:1.15rem;"></i>
+              <i class="fas fa-car" style="color:var(--primary-2);font-size:1.15rem;"></i>
               <div>
                 <strong style="font-size:0.92rem;">${v.placa}</strong>
                 <div style="color:#64748b;font-size:0.8rem;">${v.marcas?.nombre_marca ?? '-'}${v.observaciones ? ' · ' + v.observaciones : ''}</div>

@@ -4,6 +4,7 @@
 // y deja la cita como solicitud pendiente de confirmar por el taller.
 document.addEventListener('DOMContentLoaded', () => {
   let cal = null;
+  const selHoras = crearSelectorHoras('cp-horas', { onSelect: () => limpiarError() });
   let serviciosCache = [];
 
   const $ = (id) => document.getElementById(id);
@@ -55,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         $('cp-fecha-label').innerHTML = `Día elegido: <strong style="color:var(--text);">${bonita}</strong>`;
         limpiarError();
+        selHoras.cargar(f);
       }
     });
   })();
@@ -69,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const placa    = $('cp-placa').value.trim().toUpperCase();
     const id_marca = parseInt($('cp-marca').value) || null;
     const fecha    = $('cp-fecha').value;
+    const hora     = selHoras.getHora();
     const obs      = $('cp-obs').value.trim();
     const servicios = [...document.querySelectorAll('.cp-serv:checked')].map(c => parseInt(c.value));
 
@@ -80,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!id_marca)                               return mostrarError('Seleccioná la marca del vehículo.');
     if (!servicios.length)                       return mostrarError('Seleccioná al menos un servicio.');
     if (!fecha)                                  return mostrarError('Elegí el día de la cita en el calendario.');
+    if (!hora)                                   return mostrarError('Elegí la hora de la cita.');
 
     const btn = $('cp-enviar');
     btn.disabled = true;
@@ -89,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const r = await publico.solicitarCita({
         nombre, telefono, correo: correo || null,
         placa, id_marca,
-        servicios, fecha, observaciones: obs
+        servicios, fecha, hora, observaciones: obs
       });
 
       // Resumen de lo solicitado
@@ -107,6 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="fila"><span>Vehículo</span><span>${placa}</span></div>
         <div class="fila"><span>Servicios</span><span>${nombresServ || '—'}</span></div>
         <div class="fila"><span>Día solicitado</span><span>${fechaBonita}</span></div>
+        <div class="fila"><span>Hora solicitada</span><span>${horaBonita(hora)}</span></div>
         <div class="fila"><span>Estado</span><span style="color:#b45309;">Pendiente de confirmación</span></div>`;
 
       $('cp-nota-correo').innerHTML =
@@ -120,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
       mostrarError(e.message || 'No se pudo enviar la solicitud. Intentá de nuevo.');
+      selHoras.cargar(fecha);   // por si alguien tomó esa hora: mostrar las que quedan
     } finally {
       btn.disabled = false;
       btn.innerHTML = '<i class="fas fa-calendar-plus" style="margin-right:8px;"></i>Solicitar cita';
@@ -132,7 +138,11 @@ document.addEventListener('DOMContentLoaded', () => {
     $('cp-marca').value = '';
     document.querySelectorAll('.cp-serv:checked').forEach(c => { c.checked = false; });
     $('cp-fecha-label').textContent = 'Ningún día seleccionado.';
-    if (cal) cal.setSeleccion(null);
+    if (cal) {
+      cal.setSeleccion(null);
+      publico.diasBloqueados().then(d => cal.setBloqueados(d)).catch(() => {});
+    }
+    selHoras.limpiar();
     $('pantalla-ok').style.display = 'none';
     $('pantalla-form').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });

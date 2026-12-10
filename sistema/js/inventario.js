@@ -273,8 +273,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <html><head><meta charset="utf-8"><title>Reporte de inventario</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:900px;margin:26px auto;padding:0 20px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #2563eb;padding-bottom:16px;margin-bottom:18px;}
-        .brand{font-size:1.3rem;font-weight:800;color:#1e3a8a;}
+        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #8f0d27;padding-bottom:16px;margin-bottom:18px;}
+        .brand{font-size:1.3rem;font-weight:800;color:#17141a;}
         .muted{color:#64748b;font-size:0.85rem;}
         .kpis{display:flex;gap:12px;margin-bottom:16px;}
         .kpi{flex:1;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;}
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <body>
         <div class="head">
           <div>
-            <div class="brand">Lubricentro Villagra</div>
+            <img src="${LOGO_IMPRESION}" alt="Lubricentro Villagra" style="height:84px;display:block;margin-bottom:8px;">
             <div class="muted">Moravia, San Vicente, San José, Costa Rica<br>Tel. 8413-2121 · lubricentrovillagra@gmail.com</div>
           </div>
           <div style="text-align:right;">
@@ -443,7 +443,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               <td style="text-align:center;">${p.cantidad_stock}</td>
               <td style="text-align:center;">${p.stock_minimo}</td>
               <td style="text-align:center;"><span class="tag ${critico ? 'danger' : 'warning'}">${critico ? 'Crítico' : 'En el mínimo'}</span></td>
-              <td style="text-align:center;font-weight:800;color:#2563eb;">${sugeridoCompra(p)} uds.</td>
+              <td style="text-align:center;font-weight:800;color:var(--primary-2);">${sugeridoCompra(p)} uds.</td>
             </tr>`;
         }).join('')
       : '<tr><td colspan="6" style="text-align:center;color:#16a34a;padding:24px;"><i class="fas fa-check-circle"></i> Todo el stock está sobre el mínimo. No hay nada que reponer.</td></tr>';
@@ -471,8 +471,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <html><head><meta charset="utf-8"><title>Lista de reposición</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:820px;margin:26px auto;padding:0 20px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #2563eb;padding-bottom:16px;margin-bottom:18px;}
-        .brand{font-size:1.3rem;font-weight:800;color:#1e3a8a;}
+        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #8f0d27;padding-bottom:16px;margin-bottom:18px;}
+        .brand{font-size:1.3rem;font-weight:800;color:#17141a;}
         .muted{color:#64748b;font-size:0.85rem;}
         .kpis{display:flex;gap:12px;margin-bottom:16px;}
         .kpi{flex:1;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;}
@@ -486,7 +486,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <body>
         <div class="head">
           <div>
-            <div class="brand">Lubricentro Villagra</div>
+            <img src="${LOGO_IMPRESION}" alt="Lubricentro Villagra" style="height:84px;display:block;margin-bottom:8px;">
             <div class="muted">Moravia, San Vicente, San José, Costa Rica<br>Tel. 8413-2121 · lubricentrovillagra@gmail.com</div>
           </div>
           <div style="text-align:right;">

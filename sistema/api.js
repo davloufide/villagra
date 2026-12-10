@@ -1,6 +1,6 @@
 // Tema claro/oscuro: aplicar lo antes posible para evitar parpadeo.
 (function () {
-  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tema') || 'dark'); } catch {}
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tema') || 'light'); } catch {}
 })();
 
 // ── Configuración ─────────────────────────────────────────
@@ -116,7 +116,9 @@ const mantenimientos = {
 const diasBloqueados = {
   lista:       ()       => apiFetch('/dias-bloqueados'),
   bloquear:    (body)   => apiFetch('/dias-bloqueados', { method: 'POST', body: JSON.stringify(body) }),
-  desbloquear: (fecha)  => apiFetch(`/dias-bloqueados/${fecha}`, { method: 'DELETE' })
+  desbloquear: (fecha)  => apiFetch(`/dias-bloqueados/${fecha}`, { method: 'DELETE' }),
+  horas:       (fecha)  => apiFetch(`/dias-bloqueados/horas/${fecha}`),
+  guardarHoras: (fecha, horas) => apiFetch(`/dias-bloqueados/horas/${fecha}`, { method: 'PUT', body: JSON.stringify({ horas }) })
 };
 
 // ── Flujo de caja (admin) ─────────────────────────────────
@@ -136,6 +138,7 @@ const publico = {
   servicios:      ()     => apiFetch('/publico/servicios'),
   marcas:         ()     => apiFetch('/publico/marcas'),
   diasBloqueados: ()     => apiFetch('/publico/dias-bloqueados'),
+  horas:          (fecha) => apiFetch(`/publico/horas?fecha=${fecha}`),
   solicitarCita:  (body) => apiFetch('/publico/citas', { method: 'POST', body: JSON.stringify(body) })
 };
 
@@ -271,6 +274,7 @@ function iniciarLayout(rolesPermitidos) {
 
   // Botón para alternar tema claro/oscuro (definido en ui.js)
   if (typeof montarToggleTema === 'function') montarToggleTema();
+  if (typeof montarMenuMovil === 'function') montarMenuMovil();
 
   vigilarSesion();
 

@@ -339,8 +339,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       cont.innerHTML = sols.length
         ? sols.map(m => {
             const servs = (m.tareas ?? []).map(t => t.tipos_servicio?.nombre).filter(Boolean).join(', ') || '—';
-            const fecha = m.fecha_estimada_entrega
-              ? new Date(m.fecha_estimada_entrega + 'T00:00:00').toLocaleDateString('es-CR') : 'sin fecha';
+            const diaCita = m.fecha_cita ?? m.fecha_estimada_entrega;
+            const fecha = diaCita
+              ? new Date(diaCita + 'T00:00:00').toLocaleDateString('es-CR') + (m.hora_cita ? ', ' + horaBonita(m.hora_cita) : '') : 'sin fecha';
             const tel = m.vehiculos?.clientes?.telefono ?? '';
             return `
               <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px;">
@@ -351,7 +352,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                       ${m.vehiculos?.clientes?.usuarios?.nombre ?? '-'} · ${fecha}
                       ${m.vehiculos?.clientes?.usuarios?.es_invitado ? '<span class="tag info" style="margin-left:6px;">Sin registro</span>' : ''}
                     </div>
-                    ${tel ? `<div style="color:#475569;font-size:0.82rem;margin-top:3px;"><i class="fas fa-phone" style="width:13px;"></i> <a href="tel:${tel}" style="color:#2563eb;font-weight:600;">${tel}</a></div>` : ''}
+                    ${tel ? `<div style="color:#475569;font-size:0.82rem;margin-top:3px;"><i class="fas fa-phone" style="width:13px;"></i> <a href="tel:${tel}" style="color:var(--primary-2);font-weight:600;">${tel}</a></div>` : ''}
                     <div style="color:#475569;font-size:0.82rem;margin-top:3px;">Servicios: ${servs}</div>
                   </div>
                   <button class="btn btn-success btn-sm" onclick="tomarCita(${m.id_mantenimiento})"><i class="fas fa-hand"></i> Tomar</button>

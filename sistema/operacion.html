@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Operación – Lubricentro Villagra</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -12,10 +13,7 @@
 
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo">
-        <div class="logo-icon"><i class="fas fa-oil-can"></i></div>
-        <div><h1>Lubricentro Villagra</h1><p>Sistema de gestión</p></div>
-      </div>
+      <img src="img/logo-claro.svg" alt="Lubricentro Villagra" width="892" height="720">
     </div>
     <nav class="menu">
       <span class="menu-label">General</span>
@@ -32,7 +30,7 @@
           <a href="#" class="subitem active" data-vista="lista" data-titulo="Mantenimientos" data-sub="Mantenimientos activos y asignación de tareas" onclick="mostrarVista('lista');return false;"><i class="fas fa-list"></i> Mantenimientos</a>
           <a href="#" class="subitem" onclick="abrirModal('modal-nuevo-mant');return false;"><i class="fas fa-plus"></i> Nuevo mantenimiento</a>
           <a href="#" class="subitem" data-vista="solicitudes" data-titulo="Solicitudes de cita" data-sub="Citas pendientes de confirmar" onclick="mostrarVista('solicitudes');cargarSolicitudes();return false;"><i class="fas fa-calendar-check"></i> Solicitudes de cita</a>
-          <a href="#" class="subitem" data-vista="disponibilidad" data-titulo="Disponibilidad" data-sub="Calendario: bloquea o habilita días para citas" onclick="mostrarVista('disponibilidad');return false;"><i class="fas fa-calendar-days"></i> Disponibilidad</a>
+          <a href="#" class="subitem" data-vista="disponibilidad" data-titulo="Disponibilidad" data-sub="Horas de cita de cada día y días bloqueados" onclick="mostrarVista('disponibilidad');return false;"><i class="fas fa-calendar-days"></i> Disponibilidad</a>
           <a href="#" class="subitem" data-vista="catalogo" data-titulo="Catálogo de servicios" data-sub="Procesos y precios base del taller" onclick="mostrarVista('catalogo');return false;"><i class="fas fa-tags"></i> Catálogo de servicios</a>
         </div>
       </div>
@@ -372,12 +370,18 @@
       <div class="two-col">
         <div class="card">
           <div class="card-header">
-            <div><h3>Calendario de disponibilidad</h3><p>Haz clic en un día para bloquearlo o volver a habilitarlo</p></div>
+            <div><h3>Calendario de disponibilidad</h3><p>Elegí un día para definir sus horas de cita o bloquearlo</p></div>
           </div>
           <div id="op-cal" style="max-width:440px;"></div>
-          <p style="font-size:0.8rem;color:#94a3b8;margin-top:12px;">Los días en <span style="color:#dc2626;font-weight:700;">rojo</span> no están disponibles: el cliente no podrá sacar cita ese día.</p>
+          <p style="font-size:0.8rem;color:#94a3b8;margin-top:12px;">Los días en <span style="color:#dc2626;font-weight:700;">rojo</span> están bloqueados. Si no definís las horas de un día, se usa el horario normal: lunes a viernes de 7:00 a. m. a 3:00 p. m., sábado de 7:00 a. m. a 2:00 p. m. y domingo cerrado.</p>
         </div>
         <div class="card">
+          <div class="card-header">
+            <div><h3 id="op-horas-titulo" class="inicial-mayus">Horas del día</h3><p>Una cita por hora</p></div>
+          </div>
+          <div id="op-horas-panel"><p class="horas-aviso">Elegí un día en el calendario.</p></div>
+        </div>
+        <div class="card" style="grid-column:1/-1;">
           <div class="card-header">
             <div><h3>Días no disponibles</h3><p>Bloqueados actualmente</p></div>
           </div>
@@ -405,10 +409,10 @@
             <input id="cat-precio" type="number" placeholder="0" oninput="calcularIVAServicio()">
           </div>
           <div class="field" style="grid-column:1/-1;">
-            <div id="cat-iva-box" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 15px;font-size:0.87rem;">
+            <div id="cat-iva-box" style="display:none;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:11px 15px;font-size:0.87rem;">
               <div style="display:flex;justify-content:space-between;padding:2px 0;"><span style="color:#475569;">Precio sin IVA</span><span id="cat-iva-base">₡0</span></div>
-              <div style="display:flex;justify-content:space-between;padding:2px 0;"><span style="color:#475569;">IVA (13%)</span><span id="cat-iva-monto" style="color:#2563eb;font-weight:600;">₡0</span></div>
-              <div style="display:flex;justify-content:space-between;border-top:1px solid #bfdbfe;margin-top:5px;padding-top:6px;font-weight:800;color:#0f172a;"><span>Precio total con IVA</span><span id="cat-iva-total">₡0</span></div>
+              <div style="display:flex;justify-content:space-between;padding:2px 0;"><span style="color:#475569;">IVA (13%)</span><span id="cat-iva-monto" style="color:var(--primary-2);font-weight:600;">₡0</span></div>
+              <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:5px;padding-top:6px;font-weight:800;color:#0f172a;"><span>Precio total con IVA</span><span id="cat-iva-total">₡0</span></div>
             </div>
           </div>
           <div class="field" style="grid-column:1/-1;">

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clientes – Lubricentro Villagra</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -12,10 +13,7 @@
 
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-logo">
-        <div class="logo-icon"><i class="fas fa-oil-can"></i></div>
-        <div><h1>Lubricentro Villagra</h1><p>Sistema de gestión</p></div>
-      </div>
+      <img src="img/logo-claro.svg" alt="Lubricentro Villagra" width="892" height="720">
     </div>
     <nav class="menu" id="sidebar-menu">
       <span class="menu-label admin-only">General</span>
@@ -367,6 +365,10 @@
               <div id="cita-cal" style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--surface);width:100%;max-width:400px;margin:0 auto;"></div>
               <input id="cita-fecha" type="hidden">
               <p id="cita-fecha-label" style="font-size:0.83rem;color:var(--muted);margin-top:9px;text-align:center;">Ningún día seleccionado.</p>
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label>Hora de la cita <span style="color:#dc2626;">*</span></label>
+              <div id="cita-horas" aria-live="polite"></div>
             </div>
             <div class="field" style="grid-column:1/-1;">
               <label>Nota adicional <span style="color:#94a3b8;font-weight:400;">(opcional)</span></label>

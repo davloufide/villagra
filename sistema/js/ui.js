@@ -1,3 +1,24 @@
+// Logo para los documentos que se imprimen o exportan a PDF (se precarga para
+// que ya esté listo cuando se abre la ventana de impresión)
+const LOGO_IMPRESION = new URL('img/logo.svg', location.href).href;
+new Image().src = LOGO_IMPRESION;
+
+// Menú en celular: el lateral se abre y cierra con un botón
+function montarMenuMovil() {
+  const lateral = document.querySelector('.sidebar');
+  const marca = lateral?.querySelector('.brand');
+  if (!marca || marca.querySelector('.menu-movil')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menu-movil';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<i class="fas fa-bars"></i> Menú';
+  const abrir = (si) => { lateral.classList.toggle('abierto', si); btn.setAttribute('aria-expanded', String(si)); };
+  btn.addEventListener('click', () => abrir(!lateral.classList.contains('abierto')));
+  lateral.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => abrir(false)));
+  marca.appendChild(btn);
+}
+
 // ── Tema claro / oscuro ───────────────────────────────────
 // El tema se aplica temprano en api.js (data-theme en <html>) leyendo
 // localStorage. Acá va el botón para alternarlo y su persistencia.
@@ -182,7 +203,7 @@ function confirmar(opciones) {
     overlay.innerHTML = `
       <div class="confirm-box" style="background:#fff;width:100%;max-width:430px;border-radius:16px;padding:24px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.35);transform:scale(.95);transition:transform .14s;">
         <div style="display:flex;gap:14px;align-items:flex-start;">
-          <div style="width:46px;height:46px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:${peligro ? '#fef2f2' : '#eff6ff'};color:${peligro ? '#dc2626' : '#2563eb'};">
+          <div style="width:46px;height:46px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:${peligro ? '#fef2f2' : '#f1f5f9'};color:${peligro ? '#dc2626' : '#8f0d27'};">
             <i class="fas fa-${peligro ? 'triangle-exclamation' : 'circle-question'}"></i>
           </div>
           <div style="flex:1;">
@@ -255,7 +276,7 @@ function toast(msg, tipo = 'success') {
     position:fixed;bottom:28px;right:28px;z-index:9999;
     padding:13px 20px;border-radius:12px;font-size:0.88rem;font-weight:600;
     color:#fff;box-shadow:0 4px 18px rgba(0,0,0,0.18);
-    background:${tipo === 'success' ? '#16a34a' : tipo === 'error' ? '#dc2626' : '#2563eb'};
+    background:${tipo === 'success' ? '#16a34a' : tipo === 'error' ? '#dc2626' : '#39343f'};
     transition:opacity .3s;
   `;
   t.textContent = msg;
@@ -301,8 +322,8 @@ async function descargarFacturaPDF(id) {
       <html><head><meta charset="utf-8"><title>${f.numero_orden ?? 'Factura'}</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:720px;margin:30px auto;padding:0 20px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #2563eb;padding-bottom:16px;margin-bottom:20px;}
-        .brand{font-size:1.3rem;font-weight:800;color:#1e3a8a;}
+        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #8f0d27;padding-bottom:16px;margin-bottom:20px;}
+        .brand{font-size:1.3rem;font-weight:800;color:#17141a;}
         .muted{color:#64748b;font-size:0.85rem;}
         table{width:100%;border-collapse:collapse;margin-top:14px;}
         th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:0.9rem;}
@@ -316,7 +337,7 @@ async function descargarFacturaPDF(id) {
       <body>
         <div class="head">
           <div>
-            <div class="brand">Lubricentro Villagra</div>
+            <img src="${LOGO_IMPRESION}" alt="Lubricentro Villagra" style="height:84px;display:block;margin-bottom:8px;">
             <div class="muted">Moravia, San Vicente, San José, Costa Rica<br>Tel. 8413-2121 · lubricentrovillagra@gmail.com</div>
           </div>
           <div style="text-align:right;">

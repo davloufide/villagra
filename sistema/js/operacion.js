@@ -733,8 +733,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       cont.innerHTML = sols.length
         ? sols.map(m => {
             const servs = (m.tareas ?? []).map(t => t.tipos_servicio?.nombre).filter(Boolean).join(', ') || '—';
-            const fecha = m.fecha_estimada_entrega
-              ? new Date(m.fecha_estimada_entrega + 'T00:00:00').toLocaleDateString('es-CR') : 'sin fecha';
+            const diaCita = m.fecha_cita ?? m.fecha_estimada_entrega;
+            const fecha = diaCita
+              ? new Date(diaCita + 'T00:00:00').toLocaleDateString('es-CR') + (m.hora_cita ? ', ' + horaBonita(m.hora_cita) : '') : 'sin fecha';
             const tel = m.vehiculos?.clientes?.telefono ?? '';
             return `
               <div class="list-item" style="flex-direction:column;align-items:stretch;gap:10px;">
@@ -745,7 +746,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                       ${m.vehiculos?.clientes?.usuarios?.nombre ?? '-'} · ${fecha}
                       ${m.vehiculos?.clientes?.usuarios?.es_invitado ? '<span class="tag info" style="margin-left:6px;">Sin registro</span>' : ''}
                     </div>
-                    ${tel ? `<div style="color:#475569;font-size:0.82rem;margin-top:3px;"><i class="fas fa-phone" style="width:13px;"></i> <a href="tel:${tel}" style="color:#2563eb;font-weight:600;">${tel}</a></div>` : ''}
+                    ${tel ? `<div style="color:#475569;font-size:0.82rem;margin-top:3px;"><i class="fas fa-phone" style="width:13px;"></i> <a href="tel:${tel}" style="color:var(--primary-2);font-weight:600;">${tel}</a></div>` : ''}
                     <div style="color:#475569;font-size:0.82rem;margin-top:3px;">Servicios: ${servs}</div>
                     ${m.observaciones_cliente ? `<div style="color:#94a3b8;font-size:0.8rem;margin-top:2px;">"${m.observaciones_cliente}"</div>` : ''}
                   </div>
@@ -781,29 +782,86 @@ document.addEventListener('DOMContentLoaded', async () => {
   // DISPONIBILIDAD (calendario de días bloqueados)
   // ══════════════════════════════════════════════════════
   let calAdmin = null;
+  let diaHoras = null;   // día abierto en el panel de horas
 
   async function initCalendarioAdmin() {
     let dias = [];
     try { dias = await diasBloqueados.lista(); } catch {}
     calAdmin = crearCalendario('op-cal', {
       editable: true,
+      soloFuturo: true,
       bloqueados: dias.map(d => d.fecha),
-      onToggle: async (fecha, estaba) => {
-        try {
-          if (estaba) { await diasBloqueados.desbloquear(fecha); toast('Día habilitado'); }
-          else        { await diasBloqueados.bloquear({ fecha }); toast('Día bloqueado para citas'); }
-          await refrescarDisponibilidad();
-        } catch (e) { toast(e.message, 'error'); }
-      }
+      onToggle: (fecha) => abrirHorasDia(fecha)
     });
     renderBloqueadosLista(dias);
   }
+
+  // Panel del día: qué horas se ofrecen y cuáles ya tienen cita
+  async function abrirHorasDia(fecha) {
+    const cont = document.getElementById('op-horas-panel');
+    calAdmin.setSeleccion(fecha);
+    diaHoras = fecha;
+    document.getElementById('op-horas-titulo').textContent =
+      new Date(fecha + 'T00:00:00').toLocaleDateString('es-CR', { weekday: 'long', day: 'numeric', month: 'long' });
+    let d;
+    try { d = await diasBloqueados.horas(fecha); }
+    catch (e) { if (diaHoras === fecha) cont.innerHTML = ''; toast(e.message, 'error'); return; }
+    if (diaHoras !== fecha) return;   // ya se eligió otro día
+
+    const citas = d.citas.length ? `
+      <div style="margin-top:20px;">
+        <strong style="font-size:0.9rem;">Citas de ese día</strong>
+        ${d.citas.map(c => `<div class="stat-row"><span class="label">${horaBonita(c.hora)} · ${c.cliente ?? '-'} · ${c.placa ?? '-'}</span>
+          <span class="tag ${c.estado_cita === 'solicitada' ? 'warning' : 'success'}">${c.estado_cita === 'solicitada' ? 'Pendiente' : 'Confirmada'}</span></div>`).join('')}
+      </div>` : '';
+
+    if (d.bloqueado) {
+      cont.innerHTML = `<p class="horas-aviso" style="margin-bottom:14px;">Este día está bloqueado: nadie puede pedir cita.</p>
+        <button class="btn btn-primary btn-sm" onclick="desbloquearDia('${fecha}')"><i class="fas fa-check"></i> Habilitar día</button>${citas}`;
+      return;
+    }
+
+    const tomadas = new Set(d.citas.map(c => c.hora));
+    cont.innerHTML = `
+      <p class="horas-aviso" style="margin-bottom:12px;">Tocá las horas para ofrecerlas o quitarlas. Las marcadas son las que ve el cliente.</p>
+      <div class="horas" id="op-horas-grid">${d.posibles.map(h => tomadas.has(h)
+        ? `<button type="button" class="hora" disabled data-ofrecida="${d.horas.includes(h) ? h : ''}" title="Ya tiene una cita">${horaBonita(h)} · cita</button>`
+        : `<button type="button" class="hora ${d.horas.includes(h) ? 'sel' : ''}" data-hora="${h}" aria-pressed="${d.horas.includes(h)}">${horaBonita(h)}</button>`).join('')}</div>
+      <div class="form-actions">
+        <button class="btn btn-primary btn-sm" id="op-guardar-horas"><i class="fas fa-floppy-disk"></i> Guardar horas</button>
+        <button class="btn btn-outline btn-sm" onclick="bloquearDia('${fecha}')"><i class="fas fa-ban"></i> Bloquear el día</button>
+      </div>${citas}`;
+
+    const grid = document.getElementById('op-horas-grid');
+    grid.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-hora]');
+      if (b) b.setAttribute('aria-pressed', String(b.classList.toggle('sel')));
+    });
+    const btn = document.getElementById('op-guardar-horas');
+    btn.addEventListener('click', async () => {
+      const horas = [
+        ...[...grid.querySelectorAll('.hora.sel')].map(b => b.dataset.hora),
+        ...[...grid.querySelectorAll('[data-ofrecida]')].map(b => b.dataset.ofrecida).filter(Boolean)
+      ];
+      if (!horas.length) { toast('Elegí al menos una hora, o bloqueá el día', 'error'); return; }
+      btnLoading(btn, true);
+      try { await diasBloqueados.guardarHoras(fecha, horas); toast('Horas guardadas'); }
+      catch (e) { toast(e.message, 'error'); }
+      finally { btnLoading(btn, false); }
+    });
+  }
+
+  window.bloquearDia = async (fecha) => {
+    try { await diasBloqueados.bloquear({ fecha }); toast('Día bloqueado para citas'); await refrescarDisponibilidad(); }
+    catch (e) { toast(e.message, 'error'); }
+  };
 
   async function refrescarDisponibilidad() {
     let dias = [];
     try { dias = await diasBloqueados.lista(); } catch {}
     if (calAdmin) calAdmin.setBloqueados(dias.map(d => d.fecha));
     renderBloqueadosLista(dias);
+    if (diaHoras) await abrirHorasDia(diaHoras);
   }
 
   function renderBloqueadosLista(dias) {
@@ -818,7 +876,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               <button class="btn btn-outline btn-sm" onclick="desbloquearDia('${d.fecha}')"><i class="fas fa-xmark" style="color:#dc2626;"></i> Habilitar</button>
             </div>`;
         }).join('')
-      : '<p style="color:#16a34a;padding:12px;font-size:0.88rem;"><i class="fas fa-check-circle"></i> Todos los días están disponibles.</p>';
+      : '<p style="color:#16a34a;padding:12px;font-size:0.88rem;"><i class="fas fa-check-circle"></i> No hay días bloqueados.</p>';
   }
 
   window.desbloquearDia = async (fecha) => {

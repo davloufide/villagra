@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!tbody) return;
     tbody.innerHTML = lista.map(e => {
       const ini = (e.usuarios?.nombre ?? '').split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
-      const colors = ['#2563eb,#7c3aed','#16a34a,#4ade80','#f59e0b,#fbbf24','#64748b,#94a3b8'];
+      const colors = ['#8f0d27,#8f0d27','#39343f,#39343f','#6a6571,#6a6571','#5c2a35,#5c2a35'];
       const col = colors[e.id_empleado % colors.length];
       return `
         <tr>

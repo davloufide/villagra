@@ -91,3 +91,52 @@ function crearCalendario(contenedorId, opciones = {}) {
     refrescar: dibujar
   };
 }
+
+// ── Horas de cita ────────────────────────────────────────────
+// '13:00' → '1:00 p. m.'
+function horaBonita(h) {
+  if (!h) return '';
+  const [hh, mm] = h.split(':').map(Number);
+  return `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'a. m.' : 'p. m.'}`;
+}
+
+// Selector de hora del cliente: muestra solo las horas libres del día elegido.
+// Uso: const sel = crearSelectorHoras('contenedor', { onSelect: (hora) => {} });
+//      sel.cargar('2026-12-15');  sel.getHora();  sel.limpiar();
+function crearSelectorHoras(contenedorId, opciones = {}) {
+  const cont = document.getElementById(contenedorId);
+  let hora = null;
+  let pedido = 0;   // descarta respuestas viejas si se cambia de día rápido
+
+  const aviso = (txt) => { cont.innerHTML = `<p class="horas-aviso">${txt}</p>`; };
+  const limpiar = () => { pedido++; hora = null; aviso('Elegí primero el día para ver las horas disponibles.'); };
+
+  cont.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-hora]');
+    if (!btn) return;
+    hora = btn.dataset.hora;
+    cont.querySelectorAll('[data-hora]').forEach(b => {
+      b.classList.toggle('sel', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    if (opciones.onSelect) opciones.onSelect(hora);
+  });
+
+  async function cargar(fecha) {
+    const este = ++pedido;
+    hora = null;
+    aviso('Buscando horas disponibles…');
+    try {
+      const libres = await publico.horas(fecha);
+      if (este !== pedido) return;
+      if (!libres.length) return aviso('Ya no quedan horas ese día. Elegí otra fecha.');
+      cont.innerHTML = `<div class="horas">${libres.map(h =>
+        `<button type="button" class="hora" data-hora="${h}" aria-pressed="false">${horaBonita(h)}</button>`).join('')}</div>`;
+    } catch {
+      if (este === pedido) aviso('No se pudieron cargar las horas. Volvé a elegir el día.');
+    }
+  }
+
+  limpiar();
+  return { cargar, limpiar, getHora: () => hora };
+}
