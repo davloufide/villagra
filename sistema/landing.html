@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --tinta: #17141a; --noche: #121014; --vino: #8f0d27; --vino-osc: #6d081c; --gris: #f3f3f4; --texto-2: #57525e; --linea: #dddbe0; --margen: clamp(20px, 5vw, 72px); }
+    :root { --tinta: #0f1f3d; --noche: #0b1b36; --azul: #1554b8; --azul-osc: #0f4496; --gris: #f2f5f9; --texto-2: #53617a; --linea: #dbe2ea; --margen: clamp(20px, 5vw, 72px); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body { font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif; background: #fff; color: var(--tinta); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
@@ -23,11 +23,11 @@
     /* ── Botones ── */
     .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border: 1px solid transparent; border-radius: 2px; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
     .boton-claro { background: #fff; color: var(--tinta); }
-    .boton-claro:hover { background: #e6e3e8; }
+    .boton-claro:hover { background: #e2e8f0; }
     .boton-linea { border-color: rgba(255,255,255,.65); color: #fff; }
     .boton-linea:hover { background: #fff; color: var(--tinta); }
-    .boton-vino { background: var(--vino); color: #fff; }
-    .boton-vino:hover { background: var(--vino-osc); }
+    .boton-azul { background: var(--azul); color: #fff; }
+    .boton-azul:hover { background: var(--azul-osc); }
 
     /* ── Barra superior ── */
     .barra { position: fixed; inset: 0 0 auto; z-index: 100; color: #fff; transition: background .25s; }
@@ -43,18 +43,13 @@
 
     /* ── Portada ── */
     .portada { position: relative; min-height: min(100vh, 900px); display: flex; align-items: flex-end; color: #fff;
-      background: linear-gradient(180deg, rgba(18,16,20,.78) 0%, rgba(18,16,20,.12) 34%, rgba(18,16,20,.40) 62%, rgba(18,16,20,.92) 100%), linear-gradient(90deg, rgba(18,16,20,.62), transparent 65%),
-        #121014 url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=2000&q=80') center 40% / cover; }
+      background: linear-gradient(180deg, rgba(8,22,46,.78) 0%, rgba(8,22,46,.12) 34%, rgba(8,22,46,.40) 62%, rgba(8,22,46,.92) 100%), linear-gradient(90deg, rgba(8,22,46,.62), transparent 65%),
+        #0b1b36 url('https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=2000&q=80') center 40% / cover; }
     .portada .cont { width: 100%; padding-top: 150px; padding-bottom: clamp(40px, 7vh, 76px); }
     .portada h1 { font-size: clamp(2.7rem, 6.4vw, 5.4rem); max-width: 12ch; line-height: 1; }
-    .portada p { max-width: 50ch; margin: 22px 0 32px; font-size: 1.16rem; color: #ece9ee; }
+    .portada p { max-width: 50ch; margin: 22px 0 32px; font-size: 1.16rem; color: #e8edf4; }
     .portada-botones { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* ── Cifras ── */
-    .cifras { background: var(--noche); color: #fff; }
-    .cifras .cont { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-top: 34px; padding-bottom: 38px; }
-    .cifras strong { display: block; font-size: 2.3rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-    .cifras span { color: #bdb8c3; font-size: 0.98rem; }
 
     /* ── Secciones ── */
     .seccion { padding: clamp(68px, 9vw, 124px) 0; }
@@ -64,8 +59,8 @@
     .titulo p { margin-top: 16px; max-width: 56ch; color: var(--texto-2); font-size: 1.1rem; }
 
     .servicios { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
-    .servicio { padding: 28px 0 38px; border-top: 1px solid #c9c5ce; }
-    .servicio i { color: var(--vino); font-size: 1.35rem; margin-bottom: 34px; }
+    .servicio { padding: 28px 0 38px; border-top: 1px solid #c3ccda; }
+    .servicio i { color: var(--azul); font-size: 1.35rem; margin-bottom: 34px; }
     .servicio h3 { font-size: 1.42rem; margin-bottom: 10px; letter-spacing: -0.02em; }
     .servicio p { color: var(--texto-2); max-width: 38ch; }
 
@@ -74,41 +69,37 @@
     .fotos figure:nth-child(1) { grid-row: span 2; }
     .fotos figure:nth-child(2) { grid-column: span 2; }
     .fotos img { width: 100%; height: 100%; object-fit: cover; }
-    .fotos figcaption { position: absolute; inset: auto 0 0; padding: 60px 22px 18px; color: #fff; font-size: 1.1rem; font-weight: 600; background: linear-gradient(transparent, rgba(18,16,20,.85)); }
+    .fotos figcaption { position: absolute; inset: auto 0 0; padding: 60px 22px 18px; color: #fff; font-size: 1.1rem; font-weight: 600; background: linear-gradient(transparent, rgba(8,22,46,.85)); }
 
     .nosotros { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 92px); align-items: center; }
     .nosotros > img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; border-radius: 4px; }
     .nosotros .titulo { margin-bottom: 26px; }
     .nosotros h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
-    .razon { padding: 20px 0; border-top: 1px solid #c9c5ce; }
+    .razon { padding: 20px 0; border-top: 1px solid #c3ccda; }
     .razon h3 { font-size: 1.16rem; letter-spacing: -0.01em; margin-bottom: 5px; }
     .razon p { color: var(--texto-2); }
 
     .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; list-style: none; }
-    .pasos b { display: block; font-size: 3rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--vino); margin-bottom: 22px; }
+    .pasos b { display: block; font-size: 3rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--azul); margin-bottom: 22px; }
     .pasos h3 { font-size: 1.24rem; margin-bottom: 8px; letter-spacing: -0.01em; }
     .pasos p { color: var(--texto-2); }
 
-    .opiniones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .opinion { display: flex; flex-direction: column; gap: 28px; padding: 32px 28px; background: #fff; border-radius: 12px; }
-    .opinion p { flex: 1; font-size: 1.08rem; }
-    .opinion span { display: block; color: var(--texto-2); font-size: 0.94rem; }
 
     .contacto { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(28px, 5vw, 76px); }
     .contacto dl > div { padding: 20px 0; border-top: 1px solid var(--linea); }
     .contacto dt { color: var(--texto-2); font-size: 0.96rem; }
     .contacto dd { font-size: 1.12rem; font-weight: 600; overflow-wrap: anywhere; }
-    .contacto dd a:hover { color: var(--vino); text-decoration: underline; text-underline-offset: 4px; }
+    .contacto dd a:hover { color: var(--azul); text-decoration: underline; text-underline-offset: 4px; }
     .contacto iframe { width: 100%; height: 100%; min-height: 430px; border: 0; border-radius: 4px; display: block; }
 
     /* ── Llamado a agendar ── */
-    .agendar { background: var(--vino); color: #fff; }
+    .agendar { background: var(--azul); color: #fff; }
     .agendar .cont { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 30px; padding-top: clamp(52px, 6vw, 84px); padding-bottom: clamp(52px, 6vw, 84px); }
     .agendar h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
-    .agendar p { margin-top: 12px; color: #f7dfe3; font-size: 1.1rem; max-width: 48ch; }
+    .agendar p { margin-top: 12px; color: #dbe7fa; font-size: 1.1rem; max-width: 48ch; }
 
     /* ── Pie ── */
-    .pie { background: var(--noche); color: #c9c5ce; font-size: 0.98rem; }
+    .pie { background: var(--noche); color: #c3ccda; font-size: 0.98rem; }
     .pie .cont { padding-top: 64px; padding-bottom: 30px; }
     .pie-cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr; gap: 40px; padding-bottom: 46px; }
     .pie-cols img { width: 176px; height: auto; margin-bottom: 20px; }
@@ -117,23 +108,21 @@
     .pie-cols div > a { display: block; padding: 6px 0; overflow-wrap: anywhere; }
     .pie a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
     .pie-redes { display: flex; gap: 8px; margin-top: 18px; }
-    .pie-cols .pie-redes a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #4a464f; border-radius: 2px; color: #fff; }
+    .pie-cols .pie-redes a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #46526a; border-radius: 2px; color: #fff; }
     .pie-redes a:hover { background: #fff; color: var(--tinta); }
-    .pie-fin { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 24px; border-top: 1px solid #343039; font-size: 0.9rem; color: #a39eaa; }
+    .pie-fin { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 24px; border-top: 1px solid #283754; font-size: 0.9rem; color: #9aa6b8; }
 
     @media (max-width: 1080px) {
       .barra-menu { display: block; }
       .barra-links { display: none; position: absolute; inset: 76px 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 4px var(--margen) 26px; background: var(--noche); font-size: 1.1rem; max-height: calc(100vh - 76px); overflow-y: auto; }
       .barra.abierta .barra-links { display: flex; }
-      .barra-links a:not(.boton) { padding: 13px 0; border-bottom: 1px solid #343039; }
+      .barra-links a:not(.boton) { padding: 13px 0; border-bottom: 1px solid #283754; }
       .barra-links .boton { min-height: 50px; margin-top: 18px; }
       .servicios { grid-template-columns: repeat(2, 1fr); }
       .pasos, .pie-cols { grid-template-columns: repeat(2, 1fr); }
-      .opiniones { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       body { font-size: 16px; }
-      .cifras .cont { grid-template-columns: 1fr 1fr; }
       .servicios, .nosotros, .contacto, .pasos, .pie-cols { grid-template-columns: 1fr; }
       .servicio { padding: 22px 0 26px; }
       .servicio i { margin-bottom: 16px; }
@@ -177,21 +166,12 @@
     </div>
   </section>
 
-  <div class="cifras">
-    <div class="cont">
-      <div><strong>+10</strong><span>Años de experiencia</span></div>
-      <div><strong>+500</strong><span>Clientes satisfechos</span></div>
-      <div><strong>+1,500</strong><span>Servicios realizados</span></div>
-      <div><strong>100%</strong><span>Transparencia en el servicio</span></div>
-    </div>
-  </div>
-
   <!-- ── SERVICIOS ── -->
   <section class="seccion gris" id="servicios">
     <div class="cont">
       <div class="titulo">
         <h2>Todo lo que tu vehículo necesita</h2>
-        <p>Atención especializada con repuestos de calidad y mecánicos certificados.</p>
+        <p>Atención especializada para mantener tu vehículo en óptimas condiciones.</p>
       </div>
       <div class="servicios">
         <article class="servicio"><i class="fas fa-oil-can"></i><h3>Cambio de aceite</h3><p>Servicio rápido con aceites de alta calidad para proteger el motor de tu vehículo.</p></article>
@@ -231,7 +211,7 @@
         </div>
         <div class="razon"><h3>Seguimiento en línea</h3><p>Consulta el estado de tu vehículo en tiempo real desde cualquier dispositivo.</p></div>
         <div class="razon"><h3>Facturación transparente</h3><p>Recibe tu factura detallada al finalizar el servicio con desglose de todos los costos.</p></div>
-        <div class="razon"><h3>Mecánicos certificados</h3><p>Personal calificado con experiencia comprobada en todo tipo de vehículos.</p></div>
+        <div class="razon"><h3>Historial de tu vehículo</h3><p>Consulta en tu cuenta los servicios que se le han hecho a tu vehículo.</p></div>
         <div class="razon"><h3>Citas en línea</h3><p>Agenda tu servicio en minutos sin llamadas ni filas de espera presenciales.</p></div>
       </div>
     </div>
@@ -250,20 +230,6 @@
         <li><b>3</b><h3>Seguimiento</h3><p>Monitorea el avance del servicio en tiempo real desde tu panel de cliente.</p></li>
         <li><b>4</b><h3>Recibe tu factura</h3><p>Al terminar, recibe tu factura digital detallada y el historial del servicio.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- ── TESTIMONIOS ── -->
-  <section class="seccion gris">
-    <div class="cont">
-      <div class="titulo">
-        <h2>Lo que dicen nuestros clientes</h2>
-      </div>
-      <div class="opiniones">
-        <article class="opinion"><p>"Excelente servicio. Pude ver el avance de mi carro desde el celular y me avisaron apenas estuvo listo. Muy transparentes con los precios."</p><div><strong>María González</strong><span>Toyota Corolla</span></div></article>
-        <article class="opinion"><p>"Rápidos y honestos. Me explicaron todo lo que le hicieron al motor y la factura llegó detallada. Ya es mi lubricentro de confianza."</p><div><strong>Carlos Rodríguez</strong><span>Nissan Frontier</span></div></article>
-        <article class="opinion"><p>"Agendé la cita en línea en dos minutos, sin llamadas ni filas. El trato fue excelente y el trabajo impecable. 100% recomendado."</p><div><strong>Ana Vargas</strong><span>Hyundai Tucson</span></div></article>
-      </div>
     </div>
   </section>
 

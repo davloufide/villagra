@@ -273,8 +273,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <html><head><meta charset="utf-8"><title>Reporte de inventario</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:900px;margin:26px auto;padding:0 20px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #8f0d27;padding-bottom:16px;margin-bottom:18px;}
-        .brand{font-size:1.3rem;font-weight:800;color:#17141a;}
+        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1554b8;padding-bottom:16px;margin-bottom:18px;}
+        .brand{font-size:1.3rem;font-weight:800;color:#0f1f3d;}
         .muted{color:#64748b;font-size:0.85rem;}
         .kpis{display:flex;gap:12px;margin-bottom:16px;}
         .kpi{flex:1;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;}
@@ -471,8 +471,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <html><head><meta charset="utf-8"><title>Lista de reposición</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:820px;margin:26px auto;padding:0 20px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #8f0d27;padding-bottom:16px;margin-bottom:18px;}
-        .brand{font-size:1.3rem;font-weight:800;color:#17141a;}
+        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1554b8;padding-bottom:16px;margin-bottom:18px;}
+        .brand{font-size:1.3rem;font-weight:800;color:#0f1f3d;}
         .muted{color:#64748b;font-size:0.85rem;}
         .kpis{display:flex;gap:12px;margin-bottom:16px;}
         .kpi{flex:1;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;}

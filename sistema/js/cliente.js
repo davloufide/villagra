@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <tr>
           <td>
             <div style="display:flex;align-items:center;gap:9px;">
-              <div style="width:32px;height:32px;border-radius:50%;background:#8f0d27;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;flex-shrink:0;">${ini}</div>
+              <div style="width:32px;height:32px;border-radius:50%;background:#1554b8;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;flex-shrink:0;">${ini}</div>
               <div>
                 <strong style="font-size:0.88rem;">${nombre}</strong>
                 ${c.usuarios?.es_invitado ? '<span class="tag info" style="margin-left:6px;font-size:0.68rem;">Sin registro</span>' : ''}

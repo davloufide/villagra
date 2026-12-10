@@ -11,27 +11,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif; background: #121014; color: #17141a; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif; background: #0b1b36; color: #0f1f3d; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; -webkit-font-smoothing: antialiased; }
     button, input, select, textarea { font-family: inherit; }
     h1, h2, h3, h4 { font-family: inherit; letter-spacing: -0.2px; }
     .card { background: #fff; width: 100%; max-width: 420px; border-radius: 16px; padding: 36px 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
     .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
     h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
-    .sub { color: #6a6571; font-size: 0.88rem; margin-bottom: 22px; }
+    .sub { color: #5d6b80; font-size: 0.88rem; margin-bottom: 22px; }
     .field { display: grid; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 0.8rem; color: #3d3844; font-weight: 700; }
+    .field label { font-size: 0.8rem; color: #33415a; font-weight: 700; }
     .field-wrap { position: relative; }
-    .field-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #6a6571; font-size: 0.88rem; }
-    .field input { width: 100%; border: 1px solid #e2e0e5; background: #f7f7f8; border-radius: 4px; padding: 11px 13px 11px 38px; outline: none; font-size: 0.9rem; transition: border-color .16s, box-shadow .16s; }
-    .field input:focus { border-color: #8f0d27; box-shadow: 0 0 0 3px rgba(143,13,39,0.1); background: #fff; }
-    .submit { width: 100%; padding: 13px; border-radius: 4px; border: none; background: #8f0d27; color: #fff; font-size: 0.97rem; font-weight: 700; cursor: pointer; transition: background .16s; margin-top: 4px; }
-    .submit:hover { background: #6d081c; }
+    .field-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #5d6b80; font-size: 0.88rem; }
+    .field input { width: 100%; border: 1px solid #dde3eb; background: #f6f8fb; border-radius: 4px; padding: 11px 13px 11px 38px; outline: none; font-size: 0.9rem; transition: border-color .16s, box-shadow .16s; }
+    .field input:focus { border-color: #1554b8; box-shadow: 0 0 0 3px rgba(21,84,184,0.1); background: #fff; }
+    .submit { width: 100%; padding: 13px; border-radius: 4px; border: none; background: #1554b8; color: #fff; font-size: 0.97rem; font-weight: 700; cursor: pointer; transition: background .16s; margin-top: 4px; }
+    .submit:hover { background: #0f4496; }
     .submit:disabled { opacity: .6; cursor: default; }
     .msg { border-radius: 9px; padding: 11px 14px; font-size: 0.85rem; margin-bottom: 14px; display: none; }
     .msg.error { background: #fef2f2; border: 1px solid #fca5a5; color: #dc2626; }
     .msg.ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
-    .back { display: inline-flex; align-items: center; gap: 6px; color: #6a6571; font-size: 0.84rem; margin-top: 18px; text-decoration: none; }
-    .back:hover { color: #17141a; }
+    .back { display: inline-flex; align-items: center; gap: 6px; color: #5d6b80; font-size: 0.84rem; margin-top: 18px; text-decoration: none; }
+    .back:hover { color: #0f1f3d; }
   </style>
 </head>
 <body>

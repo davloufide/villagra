@@ -103,9 +103,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         datasets: [{
           label: 'Ingresos',
           data: ingresosData.map(d => d.total),
-          backgroundColor: esLinea ? 'rgba(181,24,58,0.12)' : '#b5183a',
-          borderColor: '#b5183a', borderWidth: 2, borderRadius: 6,
-          fill: esLinea, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#b5183a'
+          backgroundColor: esLinea ? 'rgba(29,100,216,0.12)' : '#1d64d8',
+          borderColor: '#1d64d8', borderWidth: 2, borderRadius: 6,
+          fill: esLinea, tension: 0.35, pointRadius: 4, pointBackgroundColor: '#1d64d8'
         }]
       },
       options: {
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!serv || !serv.length) return sinDatos('chart-servicios', 'Sin datos de servicios todavía');
     new Chart(document.getElementById('chart-servicios'), {
       type: 'bar',
-      data: { labels: serv.map(s => s.nombre), datasets: [{ label: 'Solicitudes', data: serv.map(s => s.cantidad), backgroundColor: '#5b7f9f', borderRadius: 6 }] },
+      data: { labels: serv.map(s => s.nombre), datasets: [{ label: 'Solicitudes', data: serv.map(s => s.cantidad), backgroundColor: '#0e7490', borderRadius: 6 }] },
       options: {
         indexAxis: 'y', responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },

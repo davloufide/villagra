@@ -12,9 +12,9 @@
   <style>
     /* Variables locales: esta página es pública y no depende de styles.css */
     :root {
-      --primary: #8f0d27; --primary-dark: #6d081c;
-      --border: #e2e0e5; --surface-2: #f7f7f8; --hover: #f1f5f9;
-      --text: #17141a; --text-2: #3d3844; --muted: #6a6571;
+      --primary: #1554b8; --primary-dark: #0f4496;
+      --border: #dde3eb; --surface-2: #f6f8fb; --hover: #f1f5f9;
+      --text: #0f1f3d; --text-2: #33415a; --muted: #5d6b80;
       --danger: #dc2626; --danger-soft: #fef2f2;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,7 +26,7 @@
     /* ── PANEL IZQUIERDO (marca) ── */
     .auth-left {
       flex: 1; min-width: 0;
-      background: linear-gradient(180deg, rgba(18,16,20,.80), rgba(18,16,20,.66) 40%, rgba(18,16,20,.94)), #121014 url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=75') center / cover;
+      background: linear-gradient(180deg, rgba(8,22,46,.80), rgba(8,22,46,.66) 40%, rgba(8,22,46,.94)), #0b1b36 url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=75') center / cover;
       padding: 48px 44px;
       display: flex; flex-direction: column; justify-content: space-between;
       position: relative; overflow: hidden;
@@ -35,7 +35,7 @@
     .auth-logo img { width: 170px; height: auto; display: block; }
     .auth-left-body { position: relative; z-index: 1; }
     .auth-left-body h2 { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; color: #fff; line-height: 1.2; margin-bottom: 16px; }
-    .auth-left-body p { color: #d8d4da; font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
+    .auth-left-body p { color: #d3dae4; font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
     .auth-features { display: grid; gap: 14px; }
     .auth-feature { display: flex; align-items: center; gap: 12px; }
     .auth-feature-icon {
@@ -44,24 +44,24 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 0.88rem; flex-shrink: 0;
     }
-    .auth-feature p { color: #c9c5ce; font-size: 0.87rem; line-height: 1.5; margin: 0; }
-    .auth-feature strong { color: #e2e0e5; display: block; font-size: 0.9rem; }
+    .auth-feature p { color: #c3ccda; font-size: 0.87rem; line-height: 1.5; margin: 0; }
+    .auth-feature strong { color: #dde3eb; display: block; font-size: 0.9rem; }
     .auth-left-foot { position: relative; z-index: 1; }
-    .auth-left-foot a { color: #d8d4da; font-size: 0.82rem; transition: color .16s; }
+    .auth-left-foot a { color: #d3dae4; font-size: 0.82rem; transition: color .16s; }
     .auth-left-foot a:hover { color: #fff; }
 
     /* ── PANEL DERECHO (formulario) ── */
     .auth-right { flex: 1.15; display: flex; align-items: flex-start; justify-content: center; padding: 40px 28px; overflow-y: auto; max-height: 100vh; }
     .auth-box { width: 100%; max-width: 480px; }
     #pantalla-form > h3 { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 22px; }
-    .auth-box > .lead { color: #6a6571; font-size: 0.88rem; margin-bottom: 22px; }
+    .auth-box > .lead { color: #5d6b80; font-size: 0.88rem; margin-bottom: 22px; }
 
     .paso { margin-bottom: 22px; }
     .paso-titulo { display: flex; align-items: center; gap: 9px; font-size: 0.82rem; font-weight: 800; color: var(--text); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 12px; }
     .paso-num { width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
 
     .field { display: grid; gap: 6px; margin-bottom: 13px; }
-    .field label { font-size: 0.8rem; color: #3d3844; font-weight: 700; }
+    .field label { font-size: 0.8rem; color: #33415a; font-weight: 700; }
     .field label .opt { color: var(--muted); font-weight: 600; text-transform: none; }
     .field-wrap { position: relative; }
     .field-wrap > i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.88rem; pointer-events: none; }
@@ -73,7 +73,7 @@
     }
     .field textarea { padding-left: 13px; resize: vertical; min-height: 70px; }
     .field select { appearance: none; cursor: pointer; }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(143,13,39,0.1); background: #fff; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(21,84,184,0.1); background: #fff; }
     .hint { font-size: 0.76rem; color: var(--muted); }
     .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 520px) { .dos-col { grid-template-columns: 1fr; } }
@@ -92,21 +92,21 @@
     }
     .auth-submit:hover:not(:disabled) { background: var(--primary-dark); }
     .auth-submit:disabled { opacity: .6; cursor: not-allowed; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; color: #6a6571; font-size: 0.84rem; margin-top: 18px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; color: #5d6b80; font-size: 0.84rem; margin-top: 18px; }
     .back-link:hover { color: var(--text); }
 
     .aviso { display: none; border-radius: 9px; padding: 11px 14px; font-size: 0.84rem; margin-bottom: 14px; }
     .aviso.err { background: var(--danger-soft); border: 1px solid #fca5a5; color: var(--danger); }
-    .aviso.info { background: #faf2f3; border: 1px solid #dcb5bc; color: #6d081c; }
+    .aviso.info { background: #f1f6fd; border: 1px solid #b5cdf2; color: #0f4496; }
 
     /* ── Confirmación ── */
     #pantalla-ok { display: none; text-align: center; padding: 30px 0; }
     #pantalla-ok .tick { width: 66px; height: 66px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 18px; }
     #pantalla-ok h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 8px; }
-    #pantalla-ok p { color: #6a6571; font-size: 0.9rem; line-height: 1.6; margin-bottom: 18px; }
+    #pantalla-ok p { color: #5d6b80; font-size: 0.9rem; line-height: 1.6; margin-bottom: 18px; }
     .resumen { text-align: left; border: 1px solid var(--border); border-radius: 6px; padding: 16px; background: var(--surface-2); margin-bottom: 20px; }
     .resumen .fila { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 0.87rem; }
-    .resumen .fila span:first-child { color: #6a6571; }
+    .resumen .fila span:first-child { color: #5d6b80; }
     .resumen .fila span:last-child { font-weight: 700; color: var(--text); text-align: right; }
 
     /* ── Calendario (copiado de styles.css para no depender del tema) ── */
@@ -262,7 +262,7 @@
           <i class="fas fa-calendar-plus" style="margin-right:8px;"></i>Solicitar cita
         </button>
 
-        <div style="text-align:center;margin-top:18px;font-size:0.87rem;color:#6a6571;">
+        <div style="text-align:center;margin-top:18px;font-size:0.87rem;color:#5d6b80;">
           ¿Ya tenés cuenta? <a href="login.html" style="color:var(--primary);font-weight:700;">Iniciá sesión</a>
         </div>
         <a href="landing.html" class="back-link"><i class="fas fa-arrow-left"></i> Volver al inicio</a>

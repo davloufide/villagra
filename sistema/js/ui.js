@@ -203,7 +203,7 @@ function confirmar(opciones) {
     overlay.innerHTML = `
       <div class="confirm-box" style="background:#fff;width:100%;max-width:430px;border-radius:16px;padding:24px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.35);transform:scale(.95);transition:transform .14s;">
         <div style="display:flex;gap:14px;align-items:flex-start;">
-          <div style="width:46px;height:46px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:${peligro ? '#fef2f2' : '#f1f5f9'};color:${peligro ? '#dc2626' : '#8f0d27'};">
+          <div style="width:46px;height:46px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:${peligro ? '#fef2f2' : '#f1f5f9'};color:${peligro ? '#dc2626' : '#1554b8'};">
             <i class="fas fa-${peligro ? 'triangle-exclamation' : 'circle-question'}"></i>
           </div>
           <div style="flex:1;">
@@ -276,7 +276,7 @@ function toast(msg, tipo = 'success') {
     position:fixed;bottom:28px;right:28px;z-index:9999;
     padding:13px 20px;border-radius:12px;font-size:0.88rem;font-weight:600;
     color:#fff;box-shadow:0 4px 18px rgba(0,0,0,0.18);
-    background:${tipo === 'success' ? '#16a34a' : tipo === 'error' ? '#dc2626' : '#39343f'};
+    background:${tipo === 'success' ? '#16a34a' : tipo === 'error' ? '#dc2626' : '#1e3a66'};
     transition:opacity .3s;
   `;
   t.textContent = msg;
@@ -322,8 +322,8 @@ async function descargarFacturaPDF(id) {
       <html><head><meta charset="utf-8"><title>${f.numero_orden ?? 'Factura'}</title>
       <style>
         body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;max-width:720px;margin:30px auto;padding:0 20px;}
-        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #8f0d27;padding-bottom:16px;margin-bottom:20px;}
-        .brand{font-size:1.3rem;font-weight:800;color:#17141a;}
+        .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1554b8;padding-bottom:16px;margin-bottom:20px;}
+        .brand{font-size:1.3rem;font-weight:800;color:#0f1f3d;}
         .muted{color:#64748b;font-size:0.85rem;}
         table{width:100%;border-collapse:collapse;margin-top:14px;}
         th,td{padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:0.9rem;}
