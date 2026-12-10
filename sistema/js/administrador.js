@@ -239,9 +239,8 @@ document.addEventListener('DOMContentLoaded', async () => {
               <div style="display:flex;gap:5px;">
                 <button class="btn btn-outline btn-sm" onclick="editarUsuario(${u.id_usuario})"><i class="fas fa-pen"></i></button>
                 <button class="btn ${u.activo ? 'btn-warning' : 'btn-success'} btn-sm" onclick="toggleActivoUsuario(${u.id_usuario}, ${!u.activo})">
-                  <i class="fas fa-${u.activo ? 'ban' : 'check'}"></i>
+                  <i class="fas fa-${u.activo ? 'ban' : 'check'}"></i> ${u.activo ? 'Desactivar' : 'Activar'}
                 </button>
-                <button class="btn btn-danger btn-sm" onclick="eliminarUsuario(${u.id_usuario})"><i class="fas fa-trash"></i></button>
               </div>
             </td>
           </tr>`).join('')
@@ -330,23 +329,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   window.toggleActivoUsuario = async (id, activar) => {
+    const u = usuariosCache.find(x => x.id_usuario === id);
+    if (!activar && !(await confirmar({ titulo: 'Desactivar usuario', mensaje: `¿Desactivar a "${u?.nombre ?? 'este usuario'}"? No podrá iniciar sesión, pero su historial se conserva y podés volver a activarlo.`, confirmar: 'Desactivar' }))) return;
     try {
       await usuarios.actualizar(id, { activo: activar });
       toast(activar ? 'Usuario activado' : 'Usuario desactivado');
-      await cargarUsuarios();
-    } catch (e) { toast(e.message, 'error'); }
-  };
-
-  window.eliminarUsuario = async (id) => {
-    const u = usuariosCache.find(x => x.id_usuario === id);
-    if (!(await confirmar({ titulo: 'Eliminar usuario', mensaje: `¿Eliminar a "${u?.nombre ?? 'este usuario'}"? Esta acción no se puede deshacer.`, confirmar: 'Eliminar' }))) return;
-    try {
-      await usuarios.eliminar(id);
-      toast('Usuario eliminado');
       await Promise.all([cargarUsuarios(), cargarEmpleados()]);
-    } catch (e) {
-      toast(e.message, 'error');
-    }
+    } catch (e) { toast(e.message, 'error'); }
   };
 
   await Promise.all([cargarEmpleados(), cargarVacaciones(), cargarHistorialVac(), cargarUsuarios()]);

@@ -36,7 +36,7 @@
           <a href="#" class="subitem active" data-vista="empleados" data-titulo="Empleados" data-sub="Registro y personal del taller" onclick="mostrarVista('empleados');return false;"><i class="fas fa-users"></i> Empleados</a>
           <a href="#" class="subitem" data-vista="vacaciones" data-titulo="Días faltantes" data-sub="Ausencias del personal: solicitudes e historial" onclick="mostrarVista('vacaciones');cargarVacaciones();cargarHistorialVac();return false;"><i class="fas fa-calendar-xmark"></i> Días faltantes</a>
           <a href="#" class="subitem" onclick="abrirModal('modal-cliente');return false;"><i class="fas fa-user-plus"></i> Registrar cliente</a>
-          <a href="#" class="subitem" data-vista="usuarios" data-titulo="Usuarios del sistema" data-sub="Crear, editar, activar/desactivar y eliminar cuentas" onclick="mostrarVista('usuarios');return false;"><i class="fas fa-user-gear"></i> Usuarios del sistema</a>
+          <a href="#" class="subitem" data-vista="usuarios" data-titulo="Usuarios del sistema" data-sub="Crear, editar y activar/desactivar cuentas" onclick="mostrarVista('usuarios');return false;"><i class="fas fa-user-gear"></i> Usuarios del sistema</a>
         </div>
       </div>
       <a href="reportes.html"><i class="fas fa-chart-bar"></i> Reportes</a>
@@ -268,7 +268,7 @@
     <div id="vista-usuarios" class="vista" style="display:none;">
       <div class="card">
         <div class="card-header">
-          <div><h3>Usuarios del sistema</h3><p>Crear, editar, activar/desactivar y eliminar cuentas</p></div>
+          <div><h3>Usuarios del sistema</h3><p>Crear, editar y activar/desactivar cuentas</p></div>
           <div style="display:flex;gap:8px;">
             <input id="usr-buscar" placeholder="Buscar..." oninput="filtrarUsuarios(this.value)"
               style="border:1px solid #e2e8f0;border-radius:9px;padding:8px 14px;font-size:0.85rem;outline:none;background:#f8fafc;width:200px;">

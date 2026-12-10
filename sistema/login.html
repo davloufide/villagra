@@ -429,6 +429,16 @@
 
     // Permitir Enter en los campos de login
     document.addEventListener('DOMContentLoaded', () => {
+      // Si el sistema cerró la sesión (cuenta desactivada), mostrar el motivo
+      try {
+        const motivo = sessionStorage.getItem('motivoSalida');
+        if (motivo) {
+          sessionStorage.removeItem('motivoSalida');
+          const errEl = document.getElementById('login-error');
+          errEl.textContent = motivo;
+          errEl.style.display = 'block';
+        }
+      } catch {}
       ['login-correo','login-password'].forEach(id => {
         document.getElementById(id)?.addEventListener('keydown', e => {
           if (e.key === 'Enter') hacerLogin();

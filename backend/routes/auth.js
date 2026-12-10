@@ -4,6 +4,10 @@ const jwt     = require('jsonwebtoken');
 const supabase = require('../db/supabase');
 const { enviarCorreo, correoConfigurado } = require('../utils/mailer');
 const { esCorreoValido, MSG_CORREO } = require('../utils/validacion');
+const { verificarToken } = require('../middleware/auth');
+
+// GET /api/auth/sesion — ¿la sesión sigue siendo válida? (lo consulta el frontend)
+router.get('/sesion', verificarToken, (req, res) => res.json({ ok: true }));
 
 // POST /api/auth/login
 router.post('/login', async (req, res) => {

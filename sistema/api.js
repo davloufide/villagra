@@ -32,6 +32,26 @@ function cerrarSesion() {
   window.location.href = 'login.html';
 }
 
+// Cuenta desactivada por el administrador: cerrar sesión y explicar por qué en el login
+function salirPorDesactivacion() {
+  try { sessionStorage.setItem('motivoSalida', 'Tu cuenta fue desactivada. Contactá al administrador.'); } catch {}
+  cerrarSesion();
+}
+
+// Revisa cada 15 s (y al volver a la pestaña) si la cuenta sigue activa, para
+// sacar al usuario aunque no esté haciendo nada en la pantalla.
+function vigilarSesion() {
+  const revisar = async () => {
+    if (document.hidden || !getToken()) return;
+    try {
+      const res = await fetch(`${API_URL}/auth/sesion`, { headers: { Authorization: `Bearer ${getToken()}` } });
+      if (res.status === 401 && (await res.json()).codigo === 'CUENTA_DESACTIVADA') salirPorDesactivacion();
+    } catch {}   // sin conexión: se reintenta en la próxima vuelta
+  };
+  setInterval(revisar, 15000);
+  document.addEventListener('visibilitychange', revisar);
+}
+
 async function apiFetch(endpoint, options = {}) {
   const token = getToken();
   const res = await fetch(`${API_URL}${endpoint}`, {
@@ -42,7 +62,11 @@ async function apiFetch(endpoint, options = {}) {
     ...options
   });
 
-  if (res.status === 401 && getToken()) { cerrarSesion(); return; }
+  if (res.status === 401 && getToken()) {
+    const { codigo } = await res.json().catch(() => ({}));
+    if (codigo === 'CUENTA_DESACTIVADA') salirPorDesactivacion(); else cerrarSesion();
+    return;
+  }
 
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Error en la solicitud');
@@ -158,8 +182,7 @@ const clientes = {
 const usuarios = {
   lista:      ()       => apiFetch('/usuarios'),
   crear:      (body)   => apiFetch('/usuarios', { method: 'POST', body: JSON.stringify(body) }),
-  actualizar: (id, b)  => apiFetch(`/usuarios/${id}`, { method: 'PATCH', body: JSON.stringify(b) }),
-  eliminar:   (id)     => apiFetch(`/usuarios/${id}`, { method: 'DELETE' })
+  actualizar: (id, b)  => apiFetch(`/usuarios/${id}`, { method: 'PATCH', body: JSON.stringify(b) })
 };
 
 // ── Empleados ─────────────────────────────────────────────
@@ -248,6 +271,8 @@ function iniciarLayout(rolesPermitidos) {
 
   // Botón para alternar tema claro/oscuro (definido en ui.js)
   if (typeof montarToggleTema === 'function') montarToggleTema();
+
+  vigilarSesion();
 
   return rol;
 }

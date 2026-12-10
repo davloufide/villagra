@@ -52,6 +52,9 @@ router.patch('/:id', async (req, res) => {
   const { nombre, correo, id_rol, activo, password } = req.body;
   if (correo !== undefined && !esCorreoValido(correo))
     return res.status(400).json({ error: MSG_CORREO });
+  // Evitar que el admin se quede sin acceso desactivándose a sí mismo
+  if (activo !== undefined && !activo && parseInt(req.params.id) === req.usuario.id)
+    return res.status(400).json({ error: 'No puedes desactivar tu propia cuenta' });
   const cambios = {};
   if (nombre !== undefined)  cambios.nombre = nombre;
   if (correo !== undefined)  cambios.correo = correo.toLowerCase().trim();
@@ -86,20 +89,7 @@ router.patch('/:id', async (req, res) => {
   res.json(data);
 });
 
-// DELETE /api/usuarios/:id — eliminar usuario (admin)
-router.delete('/:id', async (req, res) => {
-  // Evitar que el admin se elimine a sí mismo
-  if (parseInt(req.params.id) === req.usuario.id)
-    return res.status(400).json({ error: 'No puedes eliminar tu propia cuenta' });
-
-  const { error } = await supabase.from('usuarios').delete().eq('id_usuario', req.params.id);
-  if (error) {
-    // FK: el usuario tiene registros asociados (empleado/cliente/mantenimientos…)
-    if (error.code === '23503')
-      return res.status(409).json({ error: 'No se puede eliminar: el usuario tiene registros asociados. Mejor desactívalo.' });
-    return res.status(500).json({ error: error.message });
-  }
-  res.json({ ok: true });
-});
+// No hay DELETE a propósito: los usuarios nunca se eliminan, solo se desactivan
+// (PATCH activo:false), para conservar su historial.
 
 module.exports = router;

@@ -5,6 +5,19 @@ const { clave, leerFilas, numeroOpcional, texto } = require('../utils/importacio
 
 const IVA_RATE = 0.13;   // el precio de venta se guarda con IVA incluido
 
+// El stock y el stock mínimo nunca pueden ser negativos. Devuelve el mensaje de
+// error o null; los campos que no vienen no se revisan.
+function errorStock(datos) {
+  const campos = { cantidad_stock: 'La cantidad en stock', stock_minimo: 'El stock mínimo' };
+  for (const [campo, nombre] of Object.entries(campos)) {
+    const v = datos[campo];
+    if (v === undefined) continue;
+    if (v === null || v === '' || !Number.isInteger(Number(v)) || Number(v) < 0)
+      return `${nombre} debe ser un número entero, 0 o mayor`;
+  }
+  return null;
+}
+
 // La BD tiene un trigger que suma/resta el stock al insertar en
 // movimientos_inventario. Por eso PRIMERO se registra el movimiento y DESPUÉS
 // se fija el stock al valor exacto: así queda bien con o sin el trigger (antes
@@ -99,6 +112,8 @@ router.post('/', verificarToken, soloRol('administrador'), async (req, res) => {
   const { nombre, codigo, marca, id_categoria, cantidad_stock, stock_minimo, costo_unitario, precio_venta } = req.body;
   if (!nombre || !codigo)
     return res.status(400).json({ error: 'nombre y codigo son requeridos' });
+  const errStock = errorStock(req.body);
+  if (errStock) return res.status(400).json({ error: errStock });
 
   const { data, error } = await supabase
     .from('productos')
@@ -226,6 +241,8 @@ router.post('/importar', verificarToken, soloRol('administrador'), async (req, r
 router.patch('/:id', verificarToken, soloRol('administrador'), async (req, res) => {
   const campos = req.body;
   delete campos.id_producto;
+  const errStock = errorStock(campos);
+  if (errStock) return res.status(400).json({ error: errStock });
 
   const { data, error } = await supabase
     .from('productos')

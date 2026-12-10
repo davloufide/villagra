@@ -347,6 +347,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const precioConIVA = Math.round(precioBase * (1 + IVA_RATE));
 
     if (!nombre || !codigo) { toast('Nombre y código son requeridos', 'error'); return; }
+    if (stock < 0 || minimo < 0) { toast('El stock no puede ser negativo', 'error'); return; }
 
     btnLoading(btn, true);
     try {

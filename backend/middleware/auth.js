@@ -1,6 +1,9 @@
 const jwt = require('jsonwebtoken');
+const supabase = require('../db/supabase');
 
-function verificarToken(req, res, next) {
+// Además de la firma del token, revisa en la BD que la cuenta siga activa: así
+// al desactivar a alguien su sesión abierta deja de servir de inmediato.
+async function verificarToken(req, res, next) {
   const header = req.headers['authorization'];
   if (!header) return res.status(401).json({ error: 'Token requerido' });
 
@@ -9,10 +12,22 @@ function verificarToken(req, res, next) {
 
   try {
     req.usuario = jwt.verify(token, process.env.JWT_SECRET);
-    next();
   } catch {
-    res.status(401).json({ error: 'Token inválido o expirado' });
+    return res.status(401).json({ error: 'Token inválido o expirado' });
   }
+
+  let data, error;
+  try {
+    ({ data, error } = await supabase
+      .from('usuarios').select('activo').eq('id_usuario', req.usuario.id).maybeSingle());
+  } catch (e) { error = e; }
+
+  // Un fallo de la BD no es una sesión inválida: no se saca al usuario por eso
+  if (error) return res.status(503).json({ error: 'No se pudo verificar la sesión. Intentá de nuevo.' });
+  if (!data?.activo)
+    return res.status(401).json({ error: 'Tu cuenta fue desactivada', codigo: 'CUENTA_DESACTIVADA' });
+
+  next();
 }
 
 function soloRol(...roles) {

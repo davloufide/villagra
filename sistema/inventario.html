@@ -203,8 +203,8 @@
             <label>Categoría <button type="button" onclick="abrirModal('modal-categorias')" style="border:none;background:transparent;color:#2563eb;font-weight:600;font-size:0.76rem;cursor:pointer;padding:0;">gestionar categorías</button></label>
             <select id="inv-categoria"><option value="">Seleccionar</option></select>
           </div>
-          <div class="field"><label>Cantidad en stock</label><input id="inv-stock" type="number" placeholder="10"></div>
-          <div class="field"><label>Stock mínimo</label><input id="inv-minimo" type="number" placeholder="5"></div>
+          <div class="field"><label>Cantidad en stock</label><input id="inv-stock" type="number" min="0" placeholder="10"></div>
+          <div class="field"><label>Stock mínimo</label><input id="inv-minimo" type="number" min="0" placeholder="5"></div>
           <div class="field"><label>Costo unitario</label><input id="inv-costo" placeholder="5000"></div>
           <div class="field"><label>Precio de venta <span style="color:#94a3b8;font-weight:400;">(sin IVA)</span></label><input id="inv-precio" placeholder="7500" oninput="calcularIVAProducto()"></div>
           <div class="field" style="grid-column:1/-1;">
@@ -236,7 +236,7 @@
           </div>
           <div class="field">
             <label>Cantidad <span style="color:#dc2626;">*</span></label>
-            <input id="stock-cantidad" type="number" min="1" placeholder="Ej: 10">
+            <input id="stock-cantidad" type="number" min="0" placeholder="Ej: 10">
           </div>
           <div class="field">
             <label>Stock actual</label>
