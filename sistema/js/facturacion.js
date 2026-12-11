@@ -236,8 +236,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('fac-ticket').textContent    = money(Math.round(ticket));
 
       // Historial = facturas ya cobradas (pagadas). Pendientes = sin cobrar.
-      pagFacturas.set(lista.filter(f => f.estado === 'pagada'));
-      renderPendientes(pendientes);
+      // Se conserva lo escrito en cada buscador al recargar (p. ej. tras cobrar).
+      cobradasTodas    = lista.filter(f => f.estado === 'pagada');
+      pendientesTodas  = pendientes;
+      filtrarHistorial(document.getElementById('fac-buscar-hist')?.value ?? '', true);
+      filtrarPendientes(document.getElementById('fac-buscar-pend')?.value ?? '', true);
     } catch (e) {
       toast('Error cargando historial: ' + e.message, 'error');
     }
@@ -265,7 +268,9 @@ document.addEventListener('DOMContentLoaded', async () => {
               </td>
             </tr>`;
         }).join('')
-      : '<tr><td colspan="6" style="text-align:center;color:#16a34a;padding:24px;"><i class="fas fa-check-circle"></i> No hay facturas pendientes de cobro</td></tr>';
+      : (document.getElementById('fac-buscar-pend')?.value.trim()
+          ? '<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:24px;">Ninguna factura coincide con la búsqueda</td></tr>'
+          : '<tr><td colspan="6" style="text-align:center;color:#16a34a;padding:24px;"><i class="fas fa-check-circle"></i> No hay facturas pendientes de cobro</td></tr>');
   }
 
   function renderHistorial(lista) {
@@ -293,10 +298,39 @@ document.addEventListener('DOMContentLoaded', async () => {
               </td>
             </tr>`;
         }).join('')
-      : '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px;">Sin facturas emitidas</td></tr>';
+      : `<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px;">${document.getElementById('fac-buscar-hist')?.value.trim() ? 'Ninguna factura coincide con la búsqueda' : 'Sin facturas cobradas'}</td></tr>`;
   }
 
-  const pagFacturas = crearPaginador('pag-facturas', renderHistorial, 5);
+  const pagFacturas   = crearPaginador('pag-facturas', renderHistorial, 5);
+  const pagPendientes = crearPaginador('pag-pendientes', renderPendientes, 5);
+  let cobradasTodas = [], pendientesTodas = [];
+
+  // ── Búsqueda: n.º de orden, cliente, placa, fecha (dd/mm/aaaa) o total ──
+  const sinTildes = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function coincide(f, q) {
+    if (!q) return true;
+    const campos = [
+      f.numero_orden, '#' + f.id_factura, f.id_factura,
+      f.mantenimientos?.vehiculos?.clientes?.usuarios?.nombre,
+      f.mantenimientos?.vehiculos?.placa,
+      new Date(f.fecha_emision).toLocaleDateString('es-CR'),
+      f.total, money(f.total)
+    ];
+    return campos.some(c => sinTildes(c).includes(q));
+  }
+  // mantenerPagina = true al recargar datos, para no saltar a la página 1
+  function filtrarLista(todas, pag, texto, mantenerPagina) {
+    const q = sinTildes(texto).trim();
+    pag.set(todas.filter(f => coincide(f, q)), mantenerPagina && !q);
+  }
+  function filtrarHistorial(texto, mantenerPagina = false) {
+    filtrarLista(cobradasTodas, pagFacturas, texto, mantenerPagina);
+  }
+  function filtrarPendientes(texto, mantenerPagina = false) {
+    filtrarLista(pendientesTodas, pagPendientes, texto, mantenerPagina);
+  }
+  window.filtrarHistorial  = (t) => filtrarHistorial(t);
+  window.filtrarPendientes = (t) => filtrarPendientes(t);
 
   window.descargarPDF = (id) => descargarFacturaPDF(id);
 

@@ -160,7 +160,11 @@
       <div class="card">
         <div class="card-header">
           <div><h3>Facturas pendientes de cobro</h3><p>Emitidas pero aún sin pagar</p></div>
-          <button class="btn btn-outline btn-sm" onclick="cargarHistorial()"><i class="fas fa-rotate"></i> Actualizar</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input id="fac-buscar-pend" placeholder="Buscar por orden, cliente, placa o fecha..." oninput="filtrarPendientes(this.value)"
+            style="border:1px solid #e2e8f0;border-radius:9px;padding:8px 14px;font-size:0.85rem;outline:none;background:#f8fafc;width:280px;">
+            <button class="btn btn-outline btn-sm" onclick="cargarHistorial()"><i class="fas fa-rotate"></i> Actualizar</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -170,6 +174,7 @@
             </tbody>
           </table>
         </div>
+        <div id="pag-pendientes" class="paginador" style="display:none;"></div>
       </div>
     </div><!-- /vista-pendientes -->
 
@@ -208,6 +213,8 @@
       <div class="card">
         <div class="card-header">
           <div><h3>Facturas cobradas</h3><p>Historial de facturas ya pagadas</p></div>
+          <input id="fac-buscar-hist" placeholder="Buscar por orden, cliente, placa o fecha..." oninput="filtrarHistorial(this.value)"
+            style="border:1px solid #e2e8f0;border-radius:9px;padding:8px 14px;font-size:0.85rem;outline:none;background:#f8fafc;width:280px;">
         </div>
         <div class="table-wrap">
           <table>
