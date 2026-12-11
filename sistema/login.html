@@ -173,7 +173,8 @@
           <label>Correo electrónico</label>
           <div class="field-wrap">
             <i class="fas fa-envelope"></i>
-            <input id="login-correo" type="email" placeholder="usuario@correo.com">
+            <!-- type="text": un input type="email" borra solo los espacios y así no se podrían detectar -->
+            <input id="login-correo" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="usuario@correo.com">
           </div>
         </div>
         <div class="field">
@@ -352,12 +353,17 @@
     }
 
     async function hacerLogin() {
-      const correo   = document.getElementById('login-correo').value.trim();
+      const correo   = document.getElementById('login-correo').value;   // sin trim: un espacio no se corrige solo
       const password = document.getElementById('login-password').value;
       const errEl    = document.getElementById('login-error');
       const btn      = document.getElementById('btn-login');
 
       errEl.style.display = 'none';
+      if (/\s/.test(correo)) {
+        errEl.textContent = 'El correo no puede tener espacios.';
+        errEl.style.display = 'block';
+        return;
+      }
       btn.disabled = true;
       btn.textContent = 'Ingresando...';
 

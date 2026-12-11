@@ -1,6 +1,7 @@
 const router  = require('express').Router();
 const bcrypt  = require('bcryptjs');
 const jwt     = require('jsonwebtoken');
+const crypto  = require('crypto');
 const supabase = require('../db/supabase');
 const { enviarCorreo, correoConfigurado } = require('../utils/mailer');
 const { esCorreoValido, MSG_CORREO } = require('../utils/validacion');
@@ -9,16 +10,30 @@ const { verificarToken } = require('../middleware/auth');
 // GET /api/auth/sesion — ¿la sesión sigue siendo válida? (lo consulta el frontend)
 router.get('/sesion', verificarToken, (req, res) => res.json({ ok: true }));
 
+// POST /api/auth/logout — libera la sesión para que no quede "ocupada"
+router.post('/logout', verificarToken, async (req, res) => {
+  if (req.usuario.sid) {
+    await supabase.from('usuarios').update({ sesion_id: null })
+      .eq('id_usuario', req.usuario.id).eq('sesion_id', req.usuario.sid);
+  }
+  res.json({ ok: true });
+});
+
 // POST /api/auth/login
 router.post('/login', async (req, res) => {
   const { correo, password } = req.body;
-  if (!correo || !password)
+  if (typeof correo !== 'string' || typeof password !== 'string' || !correo || !password)
     return res.status(400).json({ error: 'Correo y contraseña requeridos' });
+
+  // El correo se usa tal cual: con un espacio (al inicio, al final o en medio)
+  // no es el mismo correo y no entra. No se recorta.
+  if (/\s/.test(correo))
+    return res.status(400).json({ error: 'El correo no puede tener espacios' });
 
   const { data: usuario, error } = await supabase
     .from('usuarios')
     .select('id_usuario, nombre, correo, password_hash, activo, roles(nombre)')
-    .eq('correo', correo.toLowerCase().trim())
+    .eq('correo', correo.toLowerCase())
     .single();
 
   if (error || !usuario)
@@ -31,12 +46,25 @@ router.post('/login', async (req, res) => {
   if (!coincide)
     return res.status(401).json({ error: 'Credenciales incorrectas' });
 
+  // Sesión única: cada login genera un id de sesión nuevo y lo guarda en el
+  // usuario. El token anterior (otro navegador u otro equipo) deja de servir,
+  // porque verificarToken exige que el id del token sea el guardado.
+  let sid = crypto.randomUUID();
+  const { error: errSid } = await supabase
+    .from('usuarios').update({ sesion_id: sid }).eq('id_usuario', usuario.id_usuario);
+  if (errSid) {
+    // Falta correr backend/migracion-sesion-unica.sql: se entra sin sesión única
+    console.warn('[Auth] No se pudo guardar sesion_id:', errSid.message);
+    sid = undefined;
+  }
+
   const token = jwt.sign(
     {
       id: usuario.id_usuario,
       nombre: usuario.nombre,
       correo: usuario.correo,
-      rol: usuario.roles.nombre
+      rol: usuario.roles.nombre,
+      ...(sid ? { sid } : {})
     },
     process.env.JWT_SECRET,
     { expiresIn: '30m' }

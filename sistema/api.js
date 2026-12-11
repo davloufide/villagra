@@ -27,16 +27,29 @@ function getRolFromToken() {
 }
 
 function cerrarSesion() {
+  // Avisar al servidor para liberar la sesión (si el token ya no vale, no pasa nada)
+  const t = getToken();
+  if (t) {
+    try { fetch(`${API_URL}/auth/logout`, { method: 'POST', keepalive: true, headers: { Authorization: `Bearer ${t}` } }).catch(() => {}); } catch {}
+  }
   localStorage.removeItem('token');
   localStorage.removeItem('usuario');
   window.location.href = 'login.html';
 }
 
-// Cuenta desactivada por el administrador: cerrar sesión y explicar por qué en el login
-function salirPorDesactivacion() {
-  try { sessionStorage.setItem('motivoSalida', 'Tu cuenta fue desactivada. Contactá al administrador.'); } catch {}
-  cerrarSesion();
+// El servidor cerró la sesión: salir y explicar por qué en el login
+const MOTIVOS_SALIDA = {
+  CUENTA_DESACTIVADA: 'Tu cuenta fue desactivada. Contactá al administrador.',
+  SESION_REEMPLAZADA: 'Tu sesión se cerró porque se inició sesión con tu cuenta en otro dispositivo o navegador.'
+};
+function salirConMotivo(codigo) {
+  try { sessionStorage.setItem('motivoSalida', MOTIVOS_SALIDA[codigo]); } catch {}
+  // Sin avisar al servidor: el token ya no es de la sesión vigente
+  localStorage.removeItem('token');
+  localStorage.removeItem('usuario');
+  window.location.href = 'login.html';
 }
+function salirPorDesactivacion() { salirConMotivo('CUENTA_DESACTIVADA'); }
 
 // Revisa cada 15 s (y al volver a la pestaña) si la cuenta sigue activa, para
 // sacar al usuario aunque no esté haciendo nada en la pantalla.
@@ -45,7 +58,10 @@ function vigilarSesion() {
     if (document.hidden || !getToken()) return;
     try {
       const res = await fetch(`${API_URL}/auth/sesion`, { headers: { Authorization: `Bearer ${getToken()}` } });
-      if (res.status === 401 && (await res.json()).codigo === 'CUENTA_DESACTIVADA') salirPorDesactivacion();
+      if (res.status === 401) {
+        const { codigo } = await res.json().catch(() => ({}));
+        if (MOTIVOS_SALIDA[codigo]) salirConMotivo(codigo); else cerrarSesion();
+      }
     } catch {}   // sin conexión: se reintenta en la próxima vuelta
   };
   setInterval(revisar, 15000);
@@ -64,7 +80,7 @@ async function apiFetch(endpoint, options = {}) {
 
   if (res.status === 401 && getToken()) {
     const { codigo } = await res.json().catch(() => ({}));
-    if (codigo === 'CUENTA_DESACTIVADA') salirPorDesactivacion(); else cerrarSesion();
+    if (MOTIVOS_SALIDA[codigo]) salirConMotivo(codigo); else cerrarSesion();
     return;
   }
 

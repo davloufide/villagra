@@ -19,13 +19,25 @@ async function verificarToken(req, res, next) {
   let data, error;
   try {
     ({ data, error } = await supabase
-      .from('usuarios').select('activo').eq('id_usuario', req.usuario.id).maybeSingle());
+      .from('usuarios').select('activo, sesion_id').eq('id_usuario', req.usuario.id).maybeSingle());
+    // Sin la columna sesion_id (migración no corrida) se revisa solo "activo"
+    if (error && /sesion_id/i.test(error.message || '')) {
+      ({ data, error } = await supabase
+        .from('usuarios').select('activo').eq('id_usuario', req.usuario.id).maybeSingle());
+    }
   } catch (e) { error = e; }
 
   // Un fallo de la BD no es una sesión inválida: no se saca al usuario por eso
   if (error) return res.status(503).json({ error: 'No se pudo verificar la sesión. Intentá de nuevo.' });
   if (!data?.activo)
     return res.status(401).json({ error: 'Tu cuenta fue desactivada', codigo: 'CUENTA_DESACTIVADA' });
+
+  // Sesión única: si la cuenta inició sesión en otro lado, este token ya no vale
+  if (data.sesion_id && req.usuario.sid !== data.sesion_id)
+    return res.status(401).json({
+      error: 'Se inició sesión con esta cuenta en otro dispositivo',
+      codigo: 'SESION_REEMPLAZADA'
+    });
 
   next();
 }
